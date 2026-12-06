@@ -1,5 +1,4 @@
 import os
-import sys
 from reportlab.lib.pagesizes import A4
 from reportlab.lib import colors
 from reportlab.pdfgen import canvas
@@ -8,409 +7,272 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.fonts import addMapping
 from reportlab.platypus import Paragraph
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
-from reportlab.lib.enums import TA_LEFT, TA_JUSTIFY
+from reportlab.lib.enums import TA_LEFT
 
-# 1. Register Fonts
-pdfmetrics.registerFont(TTFont('Segoe', r'C:\Windows\Fonts\segoeui.ttf'))
-pdfmetrics.registerFont(TTFont('Segoe-Bold', r'C:\Windows\Fonts\segoeuib.ttf'))
-pdfmetrics.registerFont(TTFont('Segoe-Italic', r'C:\Windows\Fonts\segoeuii.ttf'))
+# Register Segoe UI fonts
+pdfmetrics.registerFont(TTFont("Segoe", r"C:\Windows\Fonts\segoeui.ttf"))
+pdfmetrics.registerFont(TTFont("Segoe-Bold", r"C:\Windows\Fonts\segoeuib.ttf"))
+pdfmetrics.registerFont(TTFont("Segoe-Italic", r"C:\Windows\Fonts\segoeuii.ttf"))
 
-addMapping('Segoe', 0, 0, 'Segoe')
-addMapping('Segoe', 1, 0, 'Segoe-Bold')
-addMapping('Segoe', 0, 1, 'Segoe-Italic')
-addMapping('Segoe', 1, 1, 'Segoe-Bold')
+addMapping("Segoe", 0, 0, "Segoe")
+addMapping("Segoe", 1, 0, "Segoe-Bold")
+addMapping("Segoe", 0, 1, "Segoe-Italic")
+addMapping("Segoe", 1, 1, "Segoe-Bold")
 
-OUTPUT_PDF = 'public/556_resume.pdf'
-PAGE_WIDTH, PAGE_HEIGHT = A4 # 595.28 x 841.89
+OUTPUT_PDF = "public/556_resume.pdf"
+PAGE_WIDTH, PAGE_HEIGHT = A4  # 595.28 x 841.89
 
-# Color Palette
-DARK_BG = colors.HexColor('#0C0E14')        # Deep Charcoal Slate
-LIGHT_BG = colors.HexColor('#F8F9FA')       # Crisp Off-White
-DARK_SPLIT_X = 378.0                        # Balanced Column Boundary
+# Palette matching the clean light resume
+HEADER_BG = colors.HexColor("#363636")
+SIDEBAR_BG = colors.HexColor("#F3F3F3")
+MAIN_BG = colors.HexColor("#FFFFFF")
+DIVIDER = colors.HexColor("#E0E0E0")
 
-TEXT_WHITE = colors.HexColor('#FFFFFF')
-TEXT_MUTED = colors.HexColor('#94A3B8')      # Slate 400
-TEXT_LIGHT = colors.HexColor('#CBD5E1')      # Slate 300
-TEXT_ACCENT = colors.HexColor('#38BDF8')     # Sky 400
-LINE_DARK = colors.HexColor('#1E293B')       # Slate 800
+TEXT_WHITE = colors.HexColor("#FFFFFF")
+TEXT_SUB = colors.HexColor("#D4D4D8")
+TEXT_DARK = colors.HexColor("#222222")
+TEXT_BODY = colors.HexColor("#444444")
+TEXT_MUTED = colors.HexColor("#666666")
 
-TEXT_DARK = colors.HexColor('#0F172A')       # Slate 900
-TEXT_DARK_MUTED = colors.HexColor('#475569') # Slate 600
-BRAND_BLUE = colors.HexColor('#2563EB')      # Blue 600
-LINE_LIGHT = colors.HexColor('#E2E8F0')      # Slate 200
+HEADER_H = 152.0
+SPLIT_X = 224.0
 
 c = canvas.Canvas(OUTPUT_PDF, pagesize=A4)
-c.setTitle("Bhone Myat Hein - Flutter Specialist Resume")
+c.setTitle("Bhone Myat Hein - Full-Stack & Mobile Developer Resume")
 c.setAuthor("Bhone Myat Hein")
-c.setSubject("Software Engineer / Flutter Specialist Resume")
+c.setSubject("Full-Stack & Mobile Developer Resume")
 
-# ─────────────────────────────────────────────────────────────────────────────
-# 1. Backgrounds
-# ─────────────────────────────────────────────────────────────────────────────
-c.setFillColor(DARK_BG)
-c.rect(0, 0, DARK_SPLIT_X, PAGE_HEIGHT, fill=True, stroke=False)
+# ── Backgrounds ───────────────────────────────────────────────────────────────
+c.setFillColor(SIDEBAR_BG)
+c.rect(0, 0, SPLIT_X, PAGE_HEIGHT - HEADER_H, fill=True, stroke=False)
 
-c.setFillColor(LIGHT_BG)
-c.rect(DARK_SPLIT_X, 0, PAGE_WIDTH - DARK_SPLIT_X, PAGE_HEIGHT, fill=True, stroke=False)
+c.setFillColor(MAIN_BG)
+c.rect(SPLIT_X, 0, PAGE_WIDTH - SPLIT_X, PAGE_HEIGHT - HEADER_H, fill=True, stroke=False)
 
-# Thin vertical subtle divider
-c.setStrokeColor(colors.HexColor('#E2E8F0'))
-c.setLineWidth(0.5)
-c.line(DARK_SPLIT_X, 0, DARK_SPLIT_X, PAGE_HEIGHT)
+c.setStrokeColor(DIVIDER)
+c.setLineWidth(0.75)
+c.line(SPLIT_X, 0, SPLIT_X, PAGE_HEIGHT - HEADER_H)
 
-# ─────────────────────────────────────────────────────────────────────────────
-# 2. Header (Top Left on Dark BG)
-# ─────────────────────────────────────────────────────────────────────────────
-c.setFillColor(TEXT_WHITE)
-c.setFont('Segoe-Bold', 23)
-c.drawString(38, 774, "BHONE MYAT HEIN")
+c.setFillColor(HEADER_BG)
+c.rect(0, PAGE_HEIGHT - HEADER_H, PAGE_WIDTH, HEADER_H, fill=True, stroke=False)
 
-c.setFillColor(TEXT_ACCENT)
-c.setFont('Segoe-Bold', 9.5)
-c.drawString(39, 756, "FLUTTER SPECIALIST  ·  MOBILE DEVELOPER")
-
-# Divider line under title
-c.setStrokeColor(colors.HexColor('#334155'))
-c.setLineWidth(1)
-c.line(38, 744, 236, 744)
-
-# ─────────────────────────────────────────────────────────────────────────────
-# 3. Profile Photo (Top Right spanning across split)
-# ─────────────────────────────────────────────────────────────────────────────
-photo_x = 258.0
-photo_w = 238.0
-photo_h = 238.0
-photo_y = 502.0
-
-photo_path = 'public/resume_profile_square.jpg'
+# ── Header: Circular Photo + Name / Title ─────────────────────────────────────
+photo_path = "public/resume_profile_square.jpg"
+cx, cy, radius = 112.0, PAGE_HEIGHT - HEADER_H / 2, 52.0
 if os.path.exists(photo_path):
-    c.drawImage(photo_path, photo_x, photo_y, width=photo_w, height=photo_h, mask='auto')
-    c.setStrokeColor(colors.HexColor('#334155'))
-    c.setLineWidth(1)
-    c.rect(photo_x, photo_y, photo_w, photo_h, fill=False, stroke=True)
+    c.saveState()
+    path = c.beginPath()
+    path.circle(cx, cy, radius)
+    c.clipPath(path, stroke=0, fill=0)
+    c.drawImage(
+        photo_path,
+        cx - radius,
+        cy - radius,
+        width=radius * 2,
+        height=radius * 2,
+        preserveAspectRatio=True,
+        mask="auto",
+    )
+    c.restoreState()
+    c.setStrokeColor(colors.HexColor("#525252"))
+    c.setLineWidth(1.5)
+    c.circle(cx, cy, radius, fill=False, stroke=True)
 
-# ─────────────────────────────────────────────────────────────────────────────
-# 4. About Me (Left of Photo)
-# ─────────────────────────────────────────────────────────────────────────────
 c.setFillColor(TEXT_WHITE)
-c.setFont('Segoe-Bold', 11.5)
-c.drawString(38, 720, "About Me")
+c.setFont("Segoe-Bold", 30)
+c.drawString(228, PAGE_HEIGHT - 74, "Bhone Myat Hein")
+
+c.setFillColor(TEXT_SUB)
+c.setFont("Segoe", 14)
+c.drawString(229, PAGE_HEIGHT - 99, "Full-Stack & Mobile Developer")
 
 styles = getSampleStyleSheet()
-about_style = ParagraphStyle(
-    'AboutStyle',
-    parent=styles['Normal'],
-    fontName='Segoe',
-    fontSize=8.1,
-    leading=11.6,
-    textColor=TEXT_LIGHT,
-    alignment=TA_LEFT
-)
-
-about_text = (
-    "Production-focused <b>Flutter Specialist</b> dedicated to engineering clean, "
-    "modular mobile applications with strict layer separation and predictable state management "
-    "(Riverpod, BLoC, Provider).<br/><br/>"
-    "Experienced in offline-first transactional pipelines (Isar, Sqflite), RESTful API "
-    "integration (Dio), Firebase real-time backends, and live IoT hardware telemetry (ESP32).<br/><br/>"
-    "Proven track record delivering published production apps on <b>APKPure</b> with responsive 60fps UX "
-    "and automated test coverage."
-)
-
-p_about = Paragraph(about_text, about_style)
-about_w = 205
-w_a, h_a = p_about.wrap(about_w, 400)
-p_about.drawOn(c, 38, 706 - h_a)
-
-# ─────────────────────────────────────────────────────────────────────────────
-# 5. Experience & Education Timeline (Left Column below Photo)
-# ─────────────────────────────────────────────────────────────────────────────
-cur_y = 480
-
-c.setFillColor(TEXT_WHITE)
-c.setFont('Segoe-Bold', 11.5)
-c.drawString(38, cur_y, "Experience & Education")
-cur_y -= 16
-
-timeline_x = 44
-timeline_start_y = cur_y - 2
-timeline_end_y = 145
-c.setStrokeColor(colors.HexColor('#334155'))
-c.setLineWidth(1)
-c.line(timeline_x, timeline_start_y, timeline_x, timeline_end_y)
-
-def draw_node(y_pos):
-    c.setFillColor(TEXT_ACCENT)
-    c.circle(timeline_x, y_pos, 3.2, fill=True, stroke=False)
-    c.setFillColor(DARK_BG)
-    c.circle(timeline_x, y_pos, 1.6, fill=True, stroke=False)
-
-intern_body_style = ParagraphStyle(
-    'InternBody', parent=styles['Normal'],
-    fontName='Segoe', fontSize=7.7, leading=10.6,
-    textColor=TEXT_LIGHT
-)
-
-# ── Entry 1: San Dev Internship ──────────────────────────
-draw_node(cur_y)
-c.setFillColor(TEXT_WHITE)
-c.setFont('Segoe-Bold', 9.2)
-c.drawString(55, cur_y - 3, "Flutter Developer Intern")
-c.setFillColor(TEXT_ACCENT)
-c.setFont('Segoe-Bold', 8.2)
-c.drawRightString(DARK_SPLIT_X - 18, cur_y - 3, "2025")
-
-cur_y -= 13
-c.setFillColor(TEXT_MUTED)
-c.setFont('Segoe-Italic', 8.2)
-c.drawString(55, cur_y, "San Dev  ·  Mobile Studio 1 Program")
-
-cur_y -= 11
-p1 = Paragraph(
-    "• Translated complex Figma design specs into responsive Flutter interfaces with modular widgets.<br/>"
-    "• Integrated REST APIs via Dio with token rotation, error interceptors, and typed JSON schemas.<br/>"
-    "• Implemented reactive state management and collaborated closely in team code reviews.",
-    intern_body_style
-)
-w, h = p1.wrap(DARK_SPLIT_X - 74, 200)
-p1.drawOn(c, 55, cur_y - h)
-cur_y -= (h + 14)
-
-# ── Entry 2: Independent Software Engineering ─────────────
-draw_node(cur_y)
-c.setFillColor(TEXT_WHITE)
-c.setFont('Segoe-Bold', 9.2)
-c.drawString(55, cur_y - 3, "Independent Mobile Engineer")
-c.setFillColor(TEXT_ACCENT)
-c.setFont('Segoe-Bold', 8.2)
-c.drawRightString(DARK_SPLIT_X - 18, cur_y - 3, "2024 – Present")
-
-cur_y -= 13
-c.setFillColor(TEXT_MUTED)
-c.setFont('Segoe-Italic', 8.2)
-c.drawString(55, cur_y, "Self-Directed  ·  Production Portfolio Releases")
-
-cur_y -= 11
-p2 = Paragraph(
-    "• <b>PocketPilot:</b> Published live to APKPure; offline-first Isar NoSQL caching & Riverpod 3.<br/>"
-    "• <b>Plant Monitoring:</b> ESP32 telemetry, MJPEG live video streaming & Gemini AI vision.<br/>"
-    "• <b>Quick Puz:</b> 6-in-1 modular puzzle game engine validated with 38 automated test suites.",
-    intern_body_style
-)
-w, h = p2.wrap(DARK_SPLIT_X - 74, 200)
-p2.drawOn(c, 55, cur_y - h)
-cur_y -= (h + 14)
-
-# ── Entry 3: Education ───────────────────────────────────
-draw_node(cur_y)
-c.setFillColor(TEXT_WHITE)
-c.setFont('Segoe-Bold', 9.2)
-c.drawString(55, cur_y - 3, "Bachelor of Computer Science (B.C.Sc)")
-c.setFillColor(TEXT_ACCENT)
-c.setFont('Segoe-Bold', 8.2)
-c.drawRightString(DARK_SPLIT_X - 18, cur_y - 3, "2022 – 2025")
-
-cur_y -= 13
-c.setFillColor(TEXT_MUTED)
-c.setFont('Segoe-Italic', 8.2)
-c.drawString(55, cur_y, "University of Computer Studies (Meiktila)")
-
-cur_y -= 11
-p3 = Paragraph(
-    "• <b>Graduated:</b> January 2026  ·  <b>GPA:</b> 2.63 / 4.0<br/>"
-    "• <b>Capstone Thesis:</b> Domestic Airline Ticket Reservation System (Flutter + Laravel REST API).<br/>"
-    "• <i>Coursework:</i> University of Computer Studies (Loikaw) (2017 – 2020).",
-    intern_body_style
-)
-w, h = p3.wrap(DARK_SPLIT_X - 74, 200)
-p3.drawOn(c, 55, cur_y - h)
-cur_y -= (h + 14)
-
-# ── Entry 4: Training & Course ────────────────────────────
-draw_node(cur_y)
-c.setFillColor(TEXT_WHITE)
-c.setFont('Segoe-Bold', 9.2)
-c.drawString(55, cur_y - 3, "Flutter Basic Course & Certification")
-c.setFillColor(TEXT_ACCENT)
-c.setFont('Segoe-Bold', 8.2)
-c.drawRightString(DARK_SPLIT_X - 18, cur_y - 3, "2024 – 2025")
-
-cur_y -= 13
-c.setFillColor(TEXT_MUTED)
-c.setFont('Segoe-Italic', 8.2)
-c.drawString(55, cur_y, "San Dev Training Center  ·  Foundation Certification")
-cur_y -= 26
-
-# ─────────────────────────────────────────────────────────────────────────────
-# 6. Languages & Core Strengths (Bottom Left)
-# ─────────────────────────────────────────────────────────────────────────────
-c.setFillColor(TEXT_WHITE)
-c.setFont('Segoe-Bold', 11)
-c.drawString(38, cur_y, "Languages")
-
-c.drawString(180, cur_y, "Core Engineering Strengths")
-cur_y -= 14
-
-# Language progress bars
-langs = [
-    ("Burmese", "Native / Fluent", 1.0),
-    ("English", "B2 Upper-Int.", 0.75),
-    ("Chinese", "Elementary", 0.35),
-]
-
-lang_y = cur_y
-for name, level, pct in langs:
-    c.setFillColor(colors.HexColor('#E2E8F0'))
-    c.setFont('Segoe-Bold', 7.8)
-    c.drawString(38, lang_y, name)
-    c.setFillColor(TEXT_MUTED)
-    c.setFont('Segoe', 7.3)
-    c.drawString(84, lang_y, level)
-    
-    # Progress bar
-    bar_x = 38
-    bar_w = 115
-    bar_h = 4
-    c.setFillColor(colors.HexColor('#1E293B'))
-    c.roundRect(bar_x, lang_y - 8, bar_w, bar_h, 2, fill=True, stroke=False)
-    c.setFillColor(TEXT_ACCENT)
-    c.roundRect(bar_x, lang_y - 8, bar_w * pct, bar_h, 2, fill=True, stroke=False)
-    
-    lang_y -= 19
-
-# Core strengths bullet points
-p_arch = Paragraph(
-    "• <b>Clean Architecture:</b> Domain-driven layer separation.<br/>"
-    "• <b>Offline Resilience:</b> Isar / Sqflite background sync.<br/>"
-    "• <b>Testing Standards:</b> Widget & Unit test automation.<br/>"
-    "• <b>Store Deployment:</b> Keystore signing & APKPure live.",
-    ParagraphStyle(
-        'ArchStyle', parent=styles['Normal'],
-        fontName='Segoe', fontSize=7.4, leading=10.2,
-        textColor=TEXT_LIGHT
-    )
-)
-w_arch, h_arch = p_arch.wrap(DARK_SPLIT_X - 188, 80)
-p_arch.drawOn(c, 180, cur_y - h_arch)
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# 7. Right Column (Light BG) - Below Photo
-# ─────────────────────────────────────────────────────────────────────────────
-rx = DARK_SPLIT_X + 18
-rw = PAGE_WIDTH - rx - 18
-ry = 480
-
-# ── Contact & Profiles ─────────────────────────────────────
-c.setFillColor(TEXT_DARK)
-c.setFont('Segoe-Bold', 11.5)
-c.drawString(rx, ry, "Contact & Profiles")
-c.setStrokeColor(LINE_LIGHT)
-c.setLineWidth(1)
-c.line(rx, ry - 4, rx + rw, ry - 4)
-ry -= 15
-
-contact_rows = [
-    ("Phone", "+95 977 538 6728", "tel:+959775386728"),
-    ("Email", "556bhonemyathein@gmail.com", "mailto:556bhonemyathein@gmail.com"),
-    ("Website", "556bhonemyathein.tech", "https://556bhonemyathein.tech"),
-    ("GitHub", "github.com/556bhonemyathein", "https://github.com/556bhonemyathein"),
-    ("LinkedIn", "in/556bhonemyathein", "https://www.linkedin.com/in/556bhonemyathein/"),
-    ("Location", "Yangon, Myanmar", None),
-]
-
-for label, val, link in contact_rows:
-    c.setFillColor(BRAND_BLUE)
-    c.setFont('Segoe-Bold', 7.8)
-    c.drawString(rx, ry, label)
-    
+def section_heading(x: float, y: float, title: str):
     c.setFillColor(TEXT_DARK)
-    c.setFont('Segoe', 8.0)
-    vx = rx + 44
-    c.drawString(vx, ry, val)
+    c.setFont("Segoe-Bold", 11.5)
+    spaced = " ".join(list(title.upper())) + " :"
+    c.drawString(x, y, spaced)
+    return y - 20
+
+
+# ── Left Sidebar: Contact, Skills, Education, Language ────────────────────────
+lx = 34.0
+lw = SPLIT_X - lx - 22.0
+ly = PAGE_HEIGHT - HEADER_H - 36.0
+
+# Contact
+ly = section_heading(lx, ly, "CONTACT")
+
+contact_items = [
+    ("Phone", "+959775386728", "tel:+959775386728"),
+    ("Email", "bhonemyathein999@gmail.com", "mailto:bhonemyathein999@gmail.com"),
+    ("Location", "Mayangone, Yangon, Myanmar", None),
+]
+
+for label, val, link in contact_items:
+    c.setFillColor(TEXT_MUTED)
+    c.setFont("Segoe-Bold", 7.8)
+    c.drawString(lx, ly, label.upper())
+    c.setFillColor(TEXT_BODY)
+    c.setFont("Segoe", 9.0)
+    c.drawString(lx, ly - 11.5, val)
     if link:
-        vw = c.stringWidth(val, 'Segoe', 8.0)
-        c.linkURL(link, (vx, ry - 2, vx + vw, ry + 9), relative=0)
-    ry -= 13.0
+        vw = c.stringWidth(val, "Segoe", 9.0)
+        c.linkURL(link, (lx, ly - 14, lx + vw, ly - 2), relative=0)
+    ly -= 28.0
 
-ry -= 5
+ly -= 10.0
 
-# ── Technical Skills ───────────────────────────────────────
+# Skills
+ly = section_heading(lx, ly, "SKILLS")
+skills = [
+    "Flutter & Dart",
+    "React Native",
+    "Next.js & TypeScript",
+    "PHP Laravel",
+    "PostgreSQL & MySQL",
+    "Prisma ORM",
+    "Vercel & AWS EC2",
+    "Docker & Git",
+    "RESTful APIs",
+]
+c.setFillColor(TEXT_BODY)
+c.setFont("Segoe", 9.5)
+for sk in skills:
+    c.drawString(lx + 2, ly, f"•   {sk}")
+    ly -= 17.5
+
+ly -= 16.0
+
+# Education
+ly = section_heading(lx, ly, "EDUCATION")
+edu_style = ParagraphStyle(
+    "EduTitle",
+    parent=styles["Normal"],
+    fontName="Segoe-Bold",
+    fontSize=9.2,
+    leading=12.5,
+    textColor=TEXT_DARK,
+)
+p_edu = Paragraph("UNIVERSITY OF COMPUTER<br/>STUDIES (MEIKTILA)", edu_style)
+_, h_edu = p_edu.wrap(lw, 60)
+p_edu.drawOn(c, lx, ly - h_edu + 8)
+ly -= h_edu + 8
+
 c.setFillColor(TEXT_DARK)
-c.setFont('Segoe-Bold', 11.5)
-c.drawString(rx, ry, "Technical Skills")
-c.setStrokeColor(LINE_LIGHT)
-c.setLineWidth(1)
-c.line(rx, ry - 4, rx + rw, ry - 4)
-ry -= 13
+c.setFont("Segoe-Bold", 9.0)
+c.drawString(lx, ly, "Graduated Jan 2026")
+ly -= 16
 
-skill_entries = [
-    ("Flutter & Modern Dart", "Dart 3 records, Material 3, Cupertino, spring/physics animations"),
-    ("State Management", "Riverpod, BLoC / Cubit, Provider, GetX, reactive streams"),
-    ("Offline DB & Storage", "Isar NoSQL, Sqflite, Hive, SecureStorage, local-first cache"),
-    ("Networking & Cloud", "REST APIs, Dio interceptors, JWT rotation, Firebase Auth & Firestore"),
-    ("Architecture & Patterns", "Clean Architecture, Feature-First, MVVM, Repository pattern"),
-    ("Hardware, IoT & DevOps", "ESP32 telemetry, MQTT, MJPEG stream, flutter_test, APKPure live"),
+c.setFillColor(TEXT_BODY)
+c.setFont("Segoe", 9.0)
+c.drawString(lx + 2, ly, "•  Bachelor of Computer Science (B.C.S.C.)")
+ly -= 30
+
+# Language
+ly = section_heading(lx, ly, "LANGUAGE")
+langs = [
+    "Burmese (Native)",
+    "English (Proficient)",
+    "Japanese (N5)",
+]
+c.setFillColor(TEXT_BODY)
+c.setFont("Segoe", 9.5)
+for lang in langs:
+    c.drawString(lx + 2, ly, f"•   {lang}")
+    ly -= 17.5
+
+# ── Right Column: Profile & Experience ────────────────────────────────────────
+rx = SPLIT_X + 30.0
+rw = PAGE_WIDTH - rx - 32.0
+ry = PAGE_HEIGHT - HEADER_H - 36.0
+
+# Profile
+ry = section_heading(rx, ry, "PROFILE")
+profile_style = ParagraphStyle(
+    "ProfileStyle",
+    parent=styles["Normal"],
+    fontName="Segoe",
+    fontSize=9.6,
+    leading=14.2,
+    textColor=TEXT_BODY,
+    alignment=TA_LEFT,
+)
+p_prof = Paragraph(
+    "Full-Stack and Cross-Platform Mobile Developer with a B.C.S.C. degree "
+    "and hands-on experience building and publishing live applications across "
+    "Web and Android using Flutter, React Native, Next.js, Laravel, and "
+    "PostgreSQL. Proven ability to deliver end-to-end systems from database "
+    "design to cloud deployment.",
+    profile_style,
+)
+_, h_prof = p_prof.wrap(rw, 160)
+p_prof.drawOn(c, rx, ry - h_prof + 8)
+ry -= h_prof + 20
+
+# Experience
+ry = section_heading(rx, ry, "EXPERIENCE")
+
+bullet_style = ParagraphStyle(
+    "ExpBullet",
+    parent=styles["Normal"],
+    fontName="Segoe",
+    fontSize=9.3,
+    leading=13.5,
+    leftIndent=12,
+    firstLineIndent=-10,
+    spaceAfter=4,
+    textColor=TEXT_BODY,
+)
+
+experiences = [
+    (
+        "SOFTWARE & MOBILE DEVELOPER  |  MARCH 2026 – PRESENT",
+        "FutureHub Myanmar",
+        [
+            "Built ZayMate POS (offline Flutter POS & inventory app with SQLite & Excel export).",
+            "Developed and maintained KH PAS IDMS, MM PAS IDMS, Shining Star SR, and location-based Delivery Android APKs.",
+            "Engineered an Automated Social Media Admin Panel to schedule and auto-upload videos and images to Facebook and TikTok.",
+        ],
+    ),
+    (
+        "FOUNDER & FULL-STACK DEVELOPER  |  OCT 2026 – PRESENT",
+        "Blessing Dot (BDE Platform)",
+        [
+            "Built 24/7 digital top-up platform on Web (Vercel + Neon) & Android (APKPure).",
+            "Engineered automated payment slip verification and duplicate transaction locking.",
+        ],
+    ),
+    (
+        "MOBILE DEVELOPER  |  OCT 2025 – FEB 2026",
+        "Efficient Soft",
+        [
+            "Maintained and resolved production issues for Quick Food (Customer & Rider apps), a live nationwide food delivery platform in Myanmar.",
+            "Built the end-to-end Telehealth app featuring dual Patient & Doctor roles, live video consultations, appointment booking, scheduling, ratings/reviews, and full REST API & auth integration.",
+        ],
+    ),
 ]
 
-for title, desc in skill_entries:
-    c.setFillColor(colors.HexColor('#0F172A'))
-    c.setFont('Segoe-Bold', 7.9)
-    c.drawString(rx, ry, f"•  {title}")
-    ry -= 9.0
-    
-    p_sk = Paragraph(
-        desc,
-        ParagraphStyle(
-            'SkStyle', parent=styles['Normal'],
-            fontName='Segoe', fontSize=7.2, leading=9.0,
-            textColor=TEXT_DARK_MUTED
-        )
-    )
-    w_sk, h_sk = p_sk.wrap(rw - 10, 40)
-    p_sk.drawOn(c, rx + 10, ry - h_sk)
-    ry -= (h_sk + 5.0)
+for role_line, org, bullets in experiences:
+    c.setFillColor(TEXT_DARK)
+    c.setFont("Segoe-Bold", 9.5)
+    c.drawString(rx, ry, role_line)
+    ry -= 14
 
-ry -= 5
+    c.setFillColor(TEXT_DARK)
+    c.setFont("Segoe-Bold", 9.5)
+    c.drawString(rx, ry, org)
+    ry -= 10
 
-# ── Featured Portfolio Projects ────────────────────────────
-c.setFillColor(TEXT_DARK)
-c.setFont('Segoe-Bold', 11.5)
-c.drawString(rx, ry, "Featured Projects")
-c.setStrokeColor(LINE_LIGHT)
-c.setLineWidth(1)
-c.line(rx, ry - 4, rx + rw, ry - 4)
-ry -= 13
+    for b in bullets:
+        p = Paragraph(f"•&nbsp;&nbsp;{b}", bullet_style)
+        _, h_b = p.wrap(rw, 120)
+        p.drawOn(c, rx, ry - h_b)
+        ry -= h_b + 3
 
-projects = [
-    ("PocketPilot", "APKPure Release", "Personal finance app with offline-first Isar DB, Riverpod 3 & Dio retry."),
-    ("Plant Monitoring", "IoT & Gemini AI", "ESP32 crop telemetry, live MJPEG stream & AI vision plant diagnosis."),
-    ("Airline Ticket System", "B.C.Sc Capstone", "Domestic flight booking, seat locking, multi-wallets & thermal PDF pass."),
-    ("Quick Puz", "6-in-1 Engine", "Modular puzzle suite with solvable parity math & 38 passing tests."),
-]
-
-for p_title, p_tag, p_desc in projects:
-    c.setFillColor(colors.HexColor('#0F172A'))
-    c.setFont('Segoe-Bold', 7.8)
-    c.drawString(rx, ry, p_title)
-    
-    c.setFillColor(BRAND_BLUE)
-    c.setFont('Segoe-Bold', 7.0)
-    c.drawRightString(rx + rw, ry, p_tag)
-    ry -= 8.5
-    
-    p_proj = Paragraph(
-        p_desc,
-        ParagraphStyle(
-            'ProjStyle', parent=styles['Normal'],
-            fontName='Segoe', fontSize=7.1, leading=8.8,
-            textColor=TEXT_DARK_MUTED
-        )
-    )
-    w_pr, h_pr = p_proj.wrap(rw - 4, 30)
-    p_proj.drawOn(c, rx, ry - h_pr)
-    ry -= (h_pr + 5.5)
+    ry -= 14
 
 c.save()
-print(f"Generated {OUTPUT_PDF} successfully! Final ry = {ry}")
-
+print(f"Generated {OUTPUT_PDF} successfully! Final ry = {ry:.1f}, ly = {ly:.1f}")

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bdBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E74FF"/>
+      <stop offset="100%" stop-color="#165CE6"/>
+    </linearGradient>
+    <linearGradient id="bdDot" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E7BFF"/>
+      <stop offset="100%" stop-color="#22B8FF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- White rounded app icon background -->
+  <rect width="512" height="512" rx="112" fill="#FFFFFF"/>
+
+  <!-- Top-left navy quarter-disk -->
+  <path d="M64 64 H244 A180 180 0 0 1 64 244 Z" fill="#132644"/>
+
+  <!-- Top-right blue quarter-disk -->
+  <path d="M268 64 H448 V244 A180 180 0 0 1 268 64 Z" fill="url(#bdBlue)"/>
+
+  <!-- Bottom-left navy quarter-disk -->
+  <path d="M64 268 A180 180 0 0 1 244 448 H64 Z" fill="#132644"/>
+
+  <!-- Bottom-right cyan-blue dot -->
+  <circle cx="358" cy="358" r="82" fill="url(#bdDot)"/>
+</svg>

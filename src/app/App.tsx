@@ -7,49 +7,29 @@ import {
   useSpring,
   useReducedMotion,
 } from "motion/react";
-import { useTheme } from "./useTheme";
-import { LangProvider, useLang } from "./i18n";
 import {
   Github,
   Gitlab,
   Mail,
-  Linkedin,
   ArrowUpRight,
   ChevronDown,
   Download,
   MapPin,
   ExternalLink,
   Code2,
-  Layers,
   Database,
-  Shield,
   Smartphone,
-  GitBranch,
   Check,
   ArrowRight,
   Star,
   Server,
   Phone,
-  Sun,
-  Moon,
-  Copy,
-  MessageCircle,
   X,
   ChevronLeft,
   ChevronRight,
   Globe,
   Cpu,
   CheckCircle2,
-  HardDrive,
-  Package,
-  Lock,
-  Play,
-  RotateCcw,
-  Languages,
-  Eye,
-  EyeOff,
-  Wifi,
-  Battery,
 } from "lucide-react";
 
 // ─── Theme accent ─────────────────────────────────────────────────────────────
@@ -77,30 +57,36 @@ const tintTextSoft = (c: string) =>
 
 const PROFILE = {
   name: "Bhone Myat Hein",
-  role: "Flutter Specialist",
+  role: "Full-Stack & Mobile Developer",
   tagline:
-    "I build production-grade Flutter apps — scalable clean architecture, predictable state management, and secure, real-time backends that ship.",
-  location: "Yangon, Myanmar",
-  email: "556bhonemyathein@gmail.com",
+    "Full-Stack and Cross-Platform Mobile Developer with a B.C.S.C. degree and hands-on experience building and publishing live applications across Web and Android using Flutter, React Native, Next.js, Laravel, and PostgreSQL.",
+  location: "Mayangone, Yangon, Myanmar",
+  email: "bhonemyathein999@gmail.com",
   viber: "+959775386728",
-  github: "https://github.com/556bhonemyathein",
-  gitlab: "https://gitlab.com/556bhonemyathein",
-  linkedin:
-    "https://www.linkedin.com/in/556bhonemyathein/",
-  website: "https://556bhonemyathein.tech",
-  photo: "/profile.jpg?v=2",
-  available: true,
+  github: "https://github.com/BMH999",
+  gitlab: "https://gitlab.com/BMH999",
+  photo: "/profile.jpg?v=3",
 };
 
-const ABOUT_POINTS = [
-  "Started Flutter in 2024 — building and shipping consistently since.",
-  "Published 2 apps on APKPure (Pocket Pilot & Quick Puz) as a verified Partner Developer.",
-  "Knows all major state management patterns; picks the right one for each project.",
-  "Uses AI tools (Copilot, Claude, Gemini, Codex) to move faster — reviews and understands every line before it ships.",
-  "Experience across REST APIs, Firebase, full auth flows, image upload, and responsive UI.",
-  "Worked alongside backend teams on PHP, Firebase, and Odoo — integrating their APIs into Flutter.",
-  "Engineered 600-level multi-game engine (Quick Puz) with solvable parity algorithms & 38 passing automated widget tests.",
-  "Built real-world IoT telemetry solutions connecting ESP32 hardware, MQTT protocols, MJPEG video streaming, and hardware printing.",
+const ABOUT_PILLARS = [
+  {
+    eyebrow: "Product & Store",
+    title: "Web & APKPure",
+    detail: "24/7 digital top-up (Blessing Dot Else), Pocket Pilot & Quick Puz live releases.",
+    accent: A,
+  },
+  {
+    eyebrow: "Offline & POS",
+    title: "SQLite · Isar · Excel",
+    detail: "Zero-latency offline POS & inventory systems like ZayMate POS.",
+    accent: "#0284C7",
+  },
+  {
+    eyebrow: "Backend & Cloud",
+    title: "Prisma · Neon · EC2",
+    detail: "Automated slip checks, tx locking, Laravel REST APIs & Docker.",
+    accent: "#059669",
+  },
 ];
 
 const AI_TOOLS = [
@@ -117,186 +103,152 @@ const SKILLS: {
   items: { name: string; note?: string }[];
 }[] = [
     {
-      icon: <Layers size={15} />,
-      title: "State Management",
-      color: A,
+      icon: <Smartphone size={15} />,
+      title: "Mobile Development",
+      color: A2,
       items: [
-        { name: "setState", note: "Local state" },
-        { name: "Provider", note: "DI + ChangeNotifier" },
-        { name: "Riverpod", note: "Compile-safe" },
-        { name: "BLoC / Cubit", note: "Event-driven" },
-        { name: "GetX", note: "Lightweight reactive" },
-      ],
-    },
-    {
-      icon: <HardDrive size={15} />,
-      title: "Local DB & Offline-First",
-      color: "#10B981",
-      items: [
-        { name: "Isar Database", note: "High-perf NoSQL" },
-        { name: "Hive", note: "Fast key-value cache" },
-        { name: "SQLite / Sqflite", note: "Relational storage" },
-        { name: "SharedPreferences", note: "Key-value prefs" },
-        { name: "Offline-first sync", note: "Reconciliation" },
-        { name: "Secure Storage", note: "Encrypted keystore" },
-      ],
-    },
-    {
-      icon: <Database size={15} />,
-      title: "Networking & APIs",
-      color: "#06B6D4",
-      items: [
-        { name: "HTTP package" },
-        { name: "Dio", note: "Interceptors & retry" },
-        { name: "Retrofit", note: "Type-safe client" },
-        { name: "REST API integration" },
-        { name: "JWT Access & Refresh", note: "Token rotation" },
-        { name: "Image & file upload", note: "Multipart" },
-        { name: "Postman / Scalar", note: "Contract testing" },
-      ],
-    },
-    {
-      icon: <Cpu size={15} />,
-      title: "IoT & Hardware Integration",
-      color: "#F97316",
-      items: [
-        { name: "MQTT Protocol", note: "Adafruit IO broker" },
-        { name: "ESP32 telemetry", note: "Sensor monitoring" },
-        { name: "MJPEG live video", note: "ESP32-CAM stream" },
-        { name: "Blynk Cloud API", note: "Pump & actuator" },
-        { name: "Hardware Printing", note: "Thermal / Laser PDF" },
-        { name: "Barcode / QR Scanner", note: "mobile_scanner" },
+        { name: "Flutter & Dart", note: "Primary stack" },
+        { name: "React Native", note: "Cross-platform" },
+        { name: "Riverpod, BLoC, Provider & GetX", note: "State management" },
+        { name: "SQLite, Isar & Hive", note: "Offline-first" },
+        { name: "APKPure Partner Releases", note: "Keystore & R8" },
       ],
     },
     {
       icon: <Code2 size={15} />,
-      title: "Firebase & Cloud",
-      color: "#F59E0B",
+      title: "Frontend & Full-Stack Web",
+      color: "#EC4899",
       items: [
-        { name: "Firestore real-time", note: "Live data sync" },
-        { name: "Firebase Auth", note: "Google, Phone, Email" },
-        { name: "Cloud Storage", note: "Media & files" },
-        { name: "Firebase Hosting", note: "PWA live hosting" },
-        { name: "Admin panel", note: "Role-based CMS" },
-        { name: "User view", note: "Live explorer" },
+        { name: "Next.js & TypeScript", note: "App Router & SSR" },
+        { name: "React", note: "Interactive UI" },
+        { name: "Admin Panels & CMS", note: "Scheduling & ops" },
+        { name: "Responsive Web & PWA", note: "Mobile-first" },
+        { name: "Facebook & TikTok APIs", note: "Auto-publishing" },
+      ],
+    },
+    {
+      icon: <Database size={15} />,
+      title: "Backend & Databases",
+      color: "#06B6D4",
+      items: [
+        { name: "PHP Laravel", note: "REST & Admin" },
+        { name: "PostgreSQL & MySQL", note: "Relational DB" },
+        { name: "Prisma ORM", note: "Type-safe schema" },
+        { name: "Neon Serverless Postgres", note: "Cloud DB" },
+        { name: "RESTful APIs & Firebase", note: "Auth & Firestore" },
+      ],
+    },
+    {
+      icon: <Server size={15} />,
+      title: "Cloud, DevOps & Security",
+      color: "#3B82F6",
+      items: [
+        { name: "Vercel & AWS EC2", note: "Cloud hosting" },
+        { name: "Docker & Git", note: "Containers & VCS" },
+        { name: "JWT, OAuth & Phone OTP", note: "Auth pipelines" },
+        { name: "Payment Slip Verification", note: "Automated checks" },
+        { name: "Duplicate Tx Locking", note: "Idempotency" },
+      ],
+    },
+    {
+      icon: <Cpu size={15} />,
+      title: "Integrations & Hardware",
+      color: "#F97316",
+      items: [
+        { name: "Live Video Consultations", note: "Telehealth" },
+        { name: "Location & Delivery Maps", note: "Rider tracking" },
+        { name: "Excel & PDF Export", note: "POS & tickets" },
+        { name: "MQTT & ESP32 Telemetry", note: "MJPEG & Blynk" },
+        { name: "Thermal / Laser Printing", note: "Hardware output" },
       ],
     },
     {
       icon: <CheckCircle2 size={15} />,
-      title: "Testing & Code Quality",
+      title: "Architecture & Quality",
       color: "#8B5CF6",
       items: [
-        { name: "Widget Testing", note: "flutter_test" },
-        { name: "Unit Testing", note: "Dart logic & math" },
-        { name: "38 Automated Tests", note: "Quick Puz suite" },
-        { name: "Flutter Lints", note: "Static code analysis" },
-        { name: "Talker logger", note: "Diagnostics & errors" },
-        { name: "Mocking & State test", note: "Deterministic flow" },
-      ],
-    },
-    {
-      icon: <GitBranch size={15} />,
-      title: "Architecture & Patterns",
-      color: "#EC4899",
-      items: [
         { name: "Clean Architecture", note: "Layer separation" },
-        { name: "Feature-first & Layer-first" },
-        { name: "Polymorphic Game Engine" },
-        { name: "Inversion Parity math", note: "Solvable shuffle" },
-        { name: "Dependency Injection", note: "Inversion of control" },
-        { name: "Repository & Service Pattern" },
-      ],
-    },
-    {
-      icon: <Package size={15} />,
-      title: "Store Ops & Distribution",
-      color: "#3B82F6",
-      items: [
-        { name: "APKPure Partner Releases", note: "2 apps live" },
-        { name: "Keystore release signing", note: "Production AAB" },
-        { name: "ProGuard / R8", note: "Code minification" },
-        { name: "Android 12+ Splash API", note: "Zero blank frame" },
-        { name: "Cross-Platform Adaptive Icons" },
-        { name: "Web PWA Deployment", note: "Firebase Hosting" },
-      ],
-    },
-    {
-      icon: <Smartphone size={15} />,
-      title: "Flutter & Modern Dart",
-      color: A2,
-      items: [
-        { name: "Flutter (primary)", note: "Cross-platform" },
-        { name: "Dart 3 records & patterns" },
-        { name: "Async / Futures & Streams" },
-        { name: "Custom animations", note: "Spring & physics" },
-        { name: "Responsive UI", note: "Mobile & Web" },
-        { name: "Material 3 & Cupertino", note: "Bilingual UI" },
-        { name: "Build flavours", note: "dev / prod configs" },
+        { name: "Feature-first & MVVM", note: "Scalable structure" },
+        { name: "Dio & Retrofit", note: "Interceptors & retry" },
+        { name: "Widget & Unit Testing", note: "38 tests (Quick Puz)" },
+        { name: "Flutter Lints & Talker", note: "Diagnostics" },
       ],
     },
   ];
 
 const EXPERIENCE = [
   {
-    company: "San Dev",
-    role: "Flutter Developer Intern",
-    period: "2025",
-    type: "Internship",
-    accent: "#3B82F6",
+    company: "Blessing Dot Else (BDE Platform)",
+    role: "Founder & Full-Stack Developer",
+    period: "Oct 2026 – Present",
+    type: "Founder",
+    accent: "#7C3AED",
     description:
-      "Collaborated on production-style mobile development workflows — translating Figma designs into responsive Flutter interfaces, integrating RESTful APIs, managing reactive state, and adhering to team code review standards.",
+      "Founded and engineered a 24/7 digital top-up platform across Web and Android — owning database schema design, automated payment verification, cloud deployment, and Android store distribution.",
     highlights: [
       {
-        app: "Clean UI & Figma Implementation",
+        app: "24/7 Digital Top-Up Platform",
         detail:
-          "Implemented modular, pixel-perfect Flutter UI components from Figma design specs, utilizing responsive layouts and custom theme configurations.",
-        tags: ["Flutter", "Dart", "Figma", "Responsive Design"],
+          "Built a production 24/7 digital top-up platform spanning Web (Next.js on Vercel + Neon PostgreSQL) and Android (published on APKPure).",
+        tags: ["Next.js", "TypeScript", "Vercel", "Neon PostgreSQL", "APKPure"],
       },
       {
-        app: "API & State Management",
+        app: "Automated Verification & Locking",
         detail:
-          "Connected client screens with backend REST services using Dio, handled asynchronous data streams, and managed application state cleanly.",
-        tags: ["REST API", "Dio", "State Management", "Git"],
+          "Engineered automated payment slip verification and duplicate transaction locking with Prisma ORM and PostgreSQL to guarantee safe, idempotent order processing.",
+        tags: ["Prisma ORM", "PostgreSQL", "Payment Security", "REST API"],
       },
     ],
   },
   {
-    company: "Self Learning",
-    role: "Independent Study",
-    period: "2024 – Present",
-    type: "Ongoing",
-    accent: "#10B981",
-    description: "Continuously exploring the Flutter ecosystem — architecture patterns, state management, and shipping production-grade mobile apps.",
+    company: "FutureHub Myanmar",
+    role: "Software & Mobile Developer",
+    period: "March 2026 – Present",
+    type: "Full-time",
+    accent: "#3B82F6",
+    description:
+      "Building and maintaining offline-first mobile POS solutions, enterprise Android applications, location-based delivery apps, and automated social media publishing tools.",
     highlights: [
       {
-        app: "Store Distribution & Publishing",
-        detail: "Shipped 2 production Flutter apps (Pocket Pilot & Quick Puz) to APKPure as an official Partner Developer — configured release bundling, ProGuard/R8, APK signing, and Android 7.0+ compatibility.",
-        tags: ["APKPure", "Release Signing", "Android 7.0+", "Distribution"],
+        app: "ZayMate POS",
+        detail:
+          "Built an offline-first Flutter POS & inventory management application backed by SQLite with full Excel report export.",
+        tags: ["Flutter", "Dart", "SQLite", "Excel Export", "Offline-First"],
       },
       {
-        app: "Architecture & Patterns",
-        detail: "Deep-diving Clean Architecture, feature-first structure, and various state management approaches (BLoC, Riverpod, GetX).",
-        tags: ["Clean Architecture", "BLoC", "Riverpod", "GetX"],
+        app: "Enterprise & Delivery Android APKs",
+        detail:
+          "Developed and maintained KH PAS IDMS, MM PAS IDMS, Shining Star SR, and location-based Delivery Android APKs.",
+        tags: ["Flutter", "Android APK", "Location Services", "REST API"],
       },
       {
-        app: "Backend & Auth",
-        detail: "Auth against Firebase, Odoo and PHP backends — username/password, Google Sign-In, phone OTP, activation key, and JWT access tokens with refresh and revoke.",
-        tags: ["Firebase", "Odoo", "PHP", "JWT", "OTP"],
+        app: "Automated Social Media Admin Panel",
+        detail:
+          "Engineered an admin panel to schedule and auto-upload videos and images seamlessly to Facebook and TikTok.",
+        tags: ["Next.js", "TypeScript", "Facebook API", "TikTok API", "Automation"],
+      },
+    ],
+  },
+  {
+    company: "Efficient Soft",
+    role: "Mobile Developer",
+    period: "Oct 2025 – Feb 2026",
+    type: "Full-time",
+    accent: "#10B981",
+    description:
+      "Delivered production mobile apps across food delivery and healthcare domains — resolving live nationwide issues and building end-to-end dual-role applications.",
+    highlights: [
+      {
+        app: "Quick Food (Customer & Rider Apps)",
+        detail:
+          "Maintained and resolved production issues for Quick Food, a live nationwide food delivery platform in Myanmar across both Customer and Rider apps.",
+        tags: ["Flutter", "Production Support", "Location & Maps", "REST API"],
       },
       {
-        app: "Backend Team Collaboration",
-        detail: "Worked with backend developers on PHP, Firebase, and Odoo services — aligning request/response contracts, integrating endpoints into Flutter, and debugging issues across both sides.",
-        tags: ["PHP", "Firebase", "Odoo", "REST API"],
-      },
-      {
-        app: "IoT, Telemetry & Hardware",
-        detail: "Bridged Flutter with ESP32 microcontrollers over MQTT (Adafruit IO) and Blynk Cloud APIs — handled live MJPEG camera streams, sensor telemetry, and hardware PDF ticket printing.",
-        tags: ["ESP32", "MQTT", "MJPEG", "Hardware Printing"],
-      },
-      {
-        app: "Game Engines & Automated Testing",
-        detail: "Designed a 6-puzzle logic game suite with 600 levels, mathematical solvable inversion parity shuffle, fluid staggered animations, and 38 passing automated widget tests.",
-        tags: ["Widget Testing", "Algorithms", "Animations", "GitLab"],
+        app: "End-to-End Telehealth App",
+        detail:
+          "Built the Telehealth app featuring dual Patient & Doctor roles, live video consultations, appointment booking, scheduling, ratings/reviews, and full REST API & auth integration.",
+        tags: ["Flutter", "Live Video", "Booking & Scheduling", "REST API & Auth"],
       },
     ],
   },
@@ -326,36 +278,77 @@ type Project = {
 const PROJECTS: Project[] = [
   {
     featured: true,
-    tag: "Flutter · IoT & AI",
-    accent: "#10B981",
-    title: "Plant Monitoring — Rice Paddy Monitor",
+    tag: "Next.js · Flutter · Full-Stack",
+    accent: "#1E74FF",
+    title: "Blessing Dot Else — Digital Top-Up Platform",
     description:
-      "Intelligent rice-paddy monitoring assistant turning an ESP32 + ESP32-CAM field station into an automated crop health system. Real-time telemetry (temperature, humidity, soil moisture), live MJPEG camera stream, and Gemini AI diagnosis (disease, spray advice, care plan) with bilingual English / မြန်မာ support and Blynk pump automation.",
+      "24/7 digital top-up platform (BDE Platform) built as Founder & Full-Stack Developer across Web (Vercel + Neon PostgreSQL) and Android (APKPure). Engineered automated payment slip verification and duplicate transaction locking for reliable, fraud-resistant order fulfillment.",
     highlights: [
-      "ESP32 + ESP32-CAM live stream (MJPEG)",
-      "Gemini AI plant & disease diagnosis",
-      "Threshold-first agronomy rules engine",
-      "Bilingual Cupertino iOS UI (English / မြန်မာ)",
-      "Blynk Cloud HTTP API pump control",
-      "Offline-first sensor grading fallback",
+      "24/7 digital top-up platform on Web & Android",
+      "Next.js + TypeScript + Prisma ORM + Neon PostgreSQL",
+      "Automated payment slip verification pipeline",
+      "Duplicate transaction locking & concurrency safety",
+      "Published Android APK on APKPure",
+      "End-to-end database design to Vercel deployment",
+    ],
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma ORM",
+      "Vercel",
+      "Flutter",
+      "APKPure",
+    ],
+    year: "2026",
+    status: "Live Web & APKPure",
+    icon: "/projects/blessing_dot/icon.svg",
+  },
+  {
+    featured: true,
+    tag: "Flutter · Offline-First · POS",
+    accent: "#06B6D4",
+    title: "ZayMate POS — Offline POS & Inventory",
+    description:
+      "Offline-first Flutter Point of Sale and inventory management application built at FutureHub Myanmar. Enables retail checkout, inventory tracking, and reporting completely offline with SQLite persistence and formatted Excel export.",
+    highlights: [
+      "100% offline-first Flutter POS & inventory workflow",
+      "Relational SQLite local database persistence",
+      "One-tap formatted Excel (.xlsx) report export",
+      "Fast product lookup, stock alerts & checkout flow",
     ],
     tech: [
       "Flutter",
-      "ESP32 / IoT",
-      "Gemini AI",
-      "Blynk API",
-      "MJPEG Stream",
-      "Cupertino",
-      "Firebase",
+      "Dart",
+      "Sqflite",
+      "Offline-First",
+      "Excel Export",
     ],
     year: "2026",
-    status: "Completed",
-    repo: "https://github.com/556bhonemyathein/plant_monitoring",
-    icon: "/projects/plant_monitoring/icon.png",
-    images: [
-      "/projects/plant_monitoring/hardware-prototype-1.png",
-      "/projects/plant_monitoring/hardware-prototype-2.png",
+    status: "Production",
+  },
+  {
+    featured: true,
+    tag: "Flutter · Healthcare · Video Call",
+    accent: "#10B981",
+    title: "Telehealth — Patient & Doctor Platform",
+    description:
+      "End-to-end Telehealth mobile application built at Efficient Soft featuring dual Patient and Doctor role workflows, live video consultations, appointment booking, schedule management, ratings & reviews, and full REST API & auth integration.",
+    highlights: [
+      "Dual Patient & Doctor role-based experiences",
+      "Live real-time video consultations",
+      "Appointment booking & doctor availability scheduling",
+      "Verified ratings, reviews & full REST API + auth",
     ],
+    tech: [
+      "Flutter",
+      "Dart",
+      "Live Video",
+      "REST API",
+      "Authentication",
+    ],
+    year: "2025 – 2026",
+    status: "Completed",
   },
   {
     featured: true,
@@ -396,41 +389,7 @@ const PROJECTS: Project[] = [
   },
   {
     featured: true,
-    tag: "Flutter · Offline-First",
-    accent: "#8B5CF6",
-    title: "Offline Inventory Logger",
-    description:
-      "Offline-first mobile inventory management system that stores and manages stock locally in SQLite while fetching suppliers from a remote REST API. Features full CRUD with swipe actions, strict form validation, robust network error handling, and a clean layered architecture powered by Riverpod.",
-    highlights: [
-      "SQLite offline-first local storage",
-      "REST supplier sync with Dio",
-      "Full CRUD with Slidable swipe actions",
-      "Layered Clean Architecture (UI → Provider → Repo → Service)",
-      "Form validation & network error handling",
-    ],
-    tech: [
-      "Flutter",
-      "Riverpod",
-      "Sqflite",
-      "Dio",
-      "Slidable",
-      "Clean Architecture",
-    ],
-    year: "2026",
-    status: "Completed",
-    repo: "https://github.com/556bhonemyathein/offline_inventory_logger",
-    icon: "/projects/offline_inventory_logger/icon.png",
-    images: [
-      "/projects/offline_inventory_logger/screenshot-1.png",
-      "/projects/offline_inventory_logger/screenshot-2.png",
-      "/projects/offline_inventory_logger/screenshot-3.png",
-      "/projects/offline_inventory_logger/screenshot-4.png",
-      "/projects/offline_inventory_logger/screenshot-5.png",
-    ],
-  },
-  {
-    featured: true,
-    tag: "Flutter · Full-Stack",
+    tag: "Flutter · Full-Stack · Laravel",
     accent: "#2563EB",
     title: "Airline Ticket System",
     description:
@@ -464,39 +423,6 @@ const PROJECTS: Project[] = [
       "/projects/ticket_system/screenshot-6.png",
       "/projects/ticket_system/screenshot-7.png",
       "/projects/ticket_system/screenshot-8.png",
-    ],
-  },
-  {
-    featured: true,
-    tag: "Flutter · Firebase · Web & Mobile",
-    accent: "#7C3AED",
-    title: "Guitar Chords — Library & Admin",
-    description:
-      "Cross-platform guitar chord library and lyrics viewer with real-time Firebase backend. Features role-based access control (Admin CMS for publishing songs, artists, chord sheets & lyrics vs. User explorer), Google Sign-In & Firebase Auth, offline favorites via SharedPreferences, Android 12+ Splash Screen API, animated in-app splash, adaptive launcher icons, and live PWA deployment on Firebase Hosting.",
-    highlights: [
-      "Role-based auth (Admin CMS vs User)",
-      "Real-time Firestore song & artist catalog",
-      "Android 12+ Splash API & in-app splash",
-      "Adaptive launcher icons (cross-platform)",
-      "Offline favorites & dark / light theming",
-      "Live web PWA on Firebase Hosting",
-    ],
-    tech: [
-      "Flutter",
-      "Firebase Auth",
-      "Firestore",
-      "Provider",
-      "Web / PWA",
-      "Firebase Hosting",
-    ],
-    year: "2026",
-    status: "Live Web & Mobile",
-    repo: "https://github.com/556bhonemyathein/guitercord",
-    live: "https://cord-library.web.app",
-    icon: "/projects/guitercord/icon.png",
-    images: [
-      "/projects/guitercord/splash-preview.png",
-      "/projects/guitercord/splash-dark-preview.png",
     ],
   },
   {
@@ -541,128 +467,157 @@ const PROJECTS: Project[] = [
       "/projects/quick_puz/screenshot-5.png",
     ],
   },
+  {
+    featured: false,
+    tag: "Next.js · Automation · Admin Panel",
+    accent: "#EC4899",
+    title: "Automated Social Media Admin Panel",
+    description:
+      "Social media scheduling and publishing admin panel built at FutureHub Myanmar to schedule and automatically upload videos and images to Facebook and TikTok.",
+    highlights: [
+      "Scheduled video & image auto-uploading",
+      "Facebook & TikTok API publishing integration",
+      "Content calendar & campaign queue management",
+      "Media asset validation & upload status tracking",
+    ],
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "REST API",
+      "Facebook API",
+      "TikTok API",
+    ],
+    year: "2026",
+    status: "Production",
+  },
+  {
+    featured: false,
+    tag: "Flutter · IoT & AI",
+    accent: "#10B981",
+    title: "Plant Monitoring — Rice Paddy Monitor",
+    description:
+      "Intelligent rice-paddy monitoring assistant turning an ESP32 + ESP32-CAM field station into an automated crop health system. Real-time telemetry (temperature, humidity, soil moisture), live MJPEG camera stream, and Gemini AI diagnosis (disease, spray advice, care plan) with bilingual English / မြန်မာ support and Blynk pump automation.",
+    highlights: [
+      "ESP32 + ESP32-CAM live stream (MJPEG)",
+      "Gemini AI plant & disease diagnosis",
+      "Threshold-first agronomy rules engine",
+      "Bilingual Cupertino iOS UI (English / မြန်မာ)",
+      "Blynk Cloud HTTP API pump control",
+      "Offline-first sensor grading fallback",
+    ],
+    tech: [
+      "Flutter",
+      "ESP32 / IoT",
+      "Gemini AI",
+      "Blynk API",
+      "MJPEG Stream",
+      "Cupertino",
+      "Firebase",
+    ],
+    year: "2026",
+    status: "Completed",
+    repo: "https://github.com/556bhonemyathein/plant_monitoring",
+    icon: "/projects/plant_monitoring/icon.png",
+    images: [
+      "/projects/plant_monitoring/hardware-prototype-1.png",
+      "/projects/plant_monitoring/hardware-prototype-2.png",
+    ],
+  },
+  {
+    featured: false,
+    tag: "Flutter · Firebase · Web & Mobile",
+    accent: "#8B5CF6",
+    title: "Guitar Chords — Library & Admin",
+    description:
+      "Cross-platform guitar chord library and lyrics viewer with real-time Firebase backend. Features role-based access control (Admin CMS for publishing songs, artists, chord sheets & lyrics vs. User explorer), Google Sign-In & Firebase Auth, offline favorites via SharedPreferences, Android 12+ Splash Screen API, animated in-app splash, adaptive launcher icons, and live PWA deployment on Firebase Hosting.",
+    highlights: [
+      "Role-based auth (Admin CMS vs User)",
+      "Real-time Firestore song & artist catalog",
+      "Android 12+ Splash API & in-app splash",
+      "Adaptive launcher icons (cross-platform)",
+      "Offline favorites & dark / light theming",
+      "Live web PWA on Firebase Hosting",
+    ],
+    tech: [
+      "Flutter",
+      "Firebase Auth",
+      "Firestore",
+      "Provider",
+      "Web / PWA",
+      "Firebase Hosting",
+    ],
+    year: "2026",
+    status: "Live Web & Mobile",
+    repo: "https://github.com/556bhonemyathein/guitercord",
+    live: "https://cord-library.web.app",
+    icon: "/projects/guitercord/icon.png",
+    images: [
+      "/projects/guitercord/splash-preview.png",
+      "/projects/guitercord/splash-dark-preview.png",
+    ],
+  },
+  {
+    featured: false,
+    tag: "Flutter · Offline-First",
+    accent: "#F59E0B",
+    title: "Offline Inventory Logger",
+    description:
+      "Offline-first mobile inventory management system that stores and manages stock locally in SQLite while fetching suppliers from a remote REST API. Features full CRUD with swipe actions, strict form validation, robust network error handling, and a clean layered architecture powered by Riverpod.",
+    highlights: [
+      "SQLite offline-first local storage",
+      "REST supplier sync with Dio",
+      "Full CRUD with Slidable swipe actions",
+      "Layered Clean Architecture (UI → Provider → Repo → Service)",
+      "Form validation & network error handling",
+    ],
+    tech: [
+      "Flutter",
+      "Riverpod",
+      "Sqflite",
+      "Dio",
+      "Slidable",
+      "Clean Architecture",
+    ],
+    year: "2026",
+    status: "Completed",
+    repo: "https://github.com/556bhonemyathein/offline_inventory_logger",
+    icon: "/projects/offline_inventory_logger/icon.png",
+    images: [
+      "/projects/offline_inventory_logger/screenshot-1.png",
+      "/projects/offline_inventory_logger/screenshot-2.png",
+      "/projects/offline_inventory_logger/screenshot-3.png",
+      "/projects/offline_inventory_logger/screenshot-4.png",
+      "/projects/offline_inventory_logger/screenshot-5.png",
+    ],
+  },
 ];
 
 const EDUCATION = [
   {
     degree: "B.C.Sc — Bachelor of Computer Science",
-    school: "University of Computer Studies (Loikaw)",
-    period: "2017 – 2020",
-  },
-  {
-    degree: "B.C.Sc — Bachelor of Computer Science",
     school: "University of Computer Studies (Meiktila)",
-    period: "2022 – 2025",
     graduated: "Jan 2026",
-    gpa: "2.63 / 4.0",
-  },
-];
-
-const TRAINING = [
-  {
-    title: "Flutter Basic Course",
-    org: "San Dev Training Center",
-    period: "2024 – 2025",
-    type: "Certificate",
-  },
-  {
-    title: "Flutter Internship",
-    org: "San Dev",
-    period: "2025",
-    type: "Internship",
-  },
-  {
-    title: "Mobile Studio 1",
-    org: "Mobile Studio",
-    period: "2025",
-    type: "Program",
+    thesis: "Airline Ticket Reservation System (Flutter + Laravel)",
   },
 ];
 
 const LANGUAGES = [
   {
     lang: "Burmese",
-    level: "Native / Mother Tongue",
+    level: "Native",
     pct: 100,
   },
   {
     lang: "English",
-    level: "B2 — Upper Intermediate",
-    pct: 60,
-  },
-  {
-    lang: "Chinese",
-    level: "GESC Level 2 (In Progress)",
-    pct: 35,
+    level: "Proficient",
+    pct: 80,
   },
   {
     lang: "Japanese",
-    level: "JLPT N5 — Beginner",
-    pct: 20,
+    level: "JLPT N5",
+    pct: 25,
   },
 ];
-
-const CODE_LINES = [
-  { t: "comment", s: "// BLoC: event → state pattern" },
-  {
-    t: "kw",
-    s: "class AuthBloc extends Bloc<AuthEvent, AuthState> {",
-  },
-  {
-    t: "normal",
-    s: "  AuthBloc(this._repo) : super(AuthInitial()) {",
-  },
-  {
-    t: "normal",
-    s: "    on<LoginRequested>(_onLoginRequested);",
-  },
-  { t: "normal", s: "  }" },
-  { t: "blank", s: "" },
-  { t: "kw", s: "  Future<void> _onLoginRequested(" },
-  { t: "normal", s: "    LoginRequested event," },
-  { t: "normal", s: "    Emitter<AuthState> emit) async {" },
-  { t: "normal", s: "    emit(AuthLoading());" },
-  {
-    t: "normal",
-    s: "    final result = await _repo.login(...);",
-  },
-  { t: "normal", s: "    result.fold(" },
-  {
-    t: "err",
-    s: "      (err) => emit(AuthFailure(err.message)),",
-  },
-  { t: "ok", s: "      (user) => emit(AuthSuccess(user))," },
-  { t: "normal", s: "    );" },
-  { t: "normal", s: "  }" },
-  { t: "kw", s: "}" },
-];
-
-const STATE_CODE_LINES = [
-  { t: "comment", s: "// Immutable BLoC States (Dart 3 Sealed)" },
-  { t: "kw", s: "sealed class AuthState {}" },
-  { t: "blank", s: "" },
-  { t: "normal", s: "final class AuthInitial extends AuthState {}" },
-  { t: "normal", s: "final class AuthLoading extends AuthState {}" },
-  { t: "blank", s: "" },
-  { t: "ok", s: "final class AuthSuccess extends AuthState {" },
-  { t: "normal", s: "  final User user;" },
-  { t: "normal", s: "  const AuthSuccess(this.user);" },
-  { t: "ok", s: "}" },
-  { t: "blank", s: "" },
-  { t: "err", s: "final class AuthFailure extends AuthState {" },
-  { t: "normal", s: "  final String message;" },
-  { t: "normal", s: "  const AuthFailure(this.message);" },
-  { t: "err", s: "}" },
-];
-
-const LINE_COLOR: Record<string, string> = {
-  comment: "var(--ink-faint)",
-  kw: "var(--code-kw)",
-  normal: "var(--ink-mute)",
-  blank: "transparent",
-  err: "var(--code-err)",
-  ok: "var(--code-ok)",
-};
 
 // ─── Hooks ────────────────────────────────────────────────────────────────────
 
@@ -868,108 +823,6 @@ function HR() {
   return <div className="border-t border-hair" />;
 }
 
-// ─── Theme toggle ────────────────────────────────────────────────────────────
-
-function ThemeToggle({
-  theme,
-  onToggle,
-  className = "",
-}: {
-  theme: "light" | "dark";
-  onToggle: (origin: { x: number; y: number }) => void;
-  className?: string;
-}) {
-  const dark = theme === "dark";
-  const spring = { type: "spring" as const, stiffness: 520, damping: 34 };
-
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={!dark}
-      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-      title={dark ? "Light mode" : "Dark mode"}
-      onClick={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        onToggle({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
-      }}
-      className={`relative h-[26px] w-[48px] shrink-0 rounded-full border border-hair bg-elevate p-[3px] transition-colors duration-200 hover:border-hair-2 active:scale-95 ${className}`}
-      style={{ WebkitTapHighlightColor: "transparent" }}
-    >
-      {/* track icons — the one behind the knob fades out */}
-      <span className="pointer-events-none absolute inset-0 flex items-center justify-between px-[7px]">
-        <Sun
-          size={11}
-          className="transition-opacity duration-300"
-          style={{ color: "var(--ink-dim)", opacity: dark ? 1 : 0 }}
-        />
-        <Moon
-          size={11}
-          className="transition-opacity duration-300"
-          style={{ color: "var(--ink-dim)", opacity: dark ? 0 : 1 }}
-        />
-      </span>
-
-      {/* knob */}
-      <motion.span
-        layout
-        transition={spring}
-        className="relative z-10 flex h-5 w-5 items-center justify-center rounded-full"
-        style={{
-          marginLeft: dark ? 22 : 0,
-          background: dark ? "var(--surface-3)" : A,
-          boxShadow: dark
-            ? "0 1px 6px rgba(0,0,0,0.45)"
-            : `0 2px 10px ${mix(A, "--tint-fill")}`,
-        }}
-      >
-        <motion.span
-          key={theme}
-          initial={{ rotate: -90, scale: 0.4, opacity: 0 }}
-          animate={{ rotate: 0, scale: 1, opacity: 1 }}
-          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="flex items-center justify-center"
-        >
-          {dark ? (
-            <Moon size={11} style={{ color: A2 }} />
-          ) : (
-            <Sun size={11} style={{ color: "#fff" }} />
-          )}
-        </motion.span>
-      </motion.span>
-    </button>
-  );
-}
-
-// ─── Language toggle ─────────────────────────────────────────────────────────
-
-function LangToggle({ className = "" }: { className?: string }) {
-  const { lang, toggle, t } = useLang();
-  const mm = lang === "mm";
-  return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-label={t(mm ? "Switch to English" : "Switch to Myanmar")}
-      title={mm ? "English" : "မြန်မာ"}
-      className={`flex h-[26px] shrink-0 items-center gap-1.5 rounded-full border border-hair bg-elevate px-2.5 text-[10px] font-mono transition-colors duration-200 hover:border-hair-2 active:scale-95 ${className}`}
-      style={{ WebkitTapHighlightColor: "transparent" }}
-    >
-      <Languages size={11} style={{ color: "var(--ink-dim)" }} />
-      <span style={{ color: mm ? "var(--ink-faint)" : A }}>EN</span>
-      <span className="text-ink-faint">/</span>
-      <span
-        style={{
-          color: mm ? A : "var(--ink-faint)",
-          fontFamily: "var(--font-myanmar)",
-        }}
-      >
-        မြန်မာ
-      </span>
-    </button>
-  );
-}
-
 // ─── Local time ──────────────────────────────────────────────────────────────
 
 const TZ = "Asia/Yangon";
@@ -1142,8 +995,6 @@ function BackToTop() {
 
 function Nav() {
   const y = useScrollY();
-  const { t } = useLang();
-  const { theme, toggle } = useTheme();
   const [open, setOpen] = useState(false);
   const past = y > 80;
 
@@ -1179,26 +1030,7 @@ function Nav() {
           : "1px solid transparent",
       }}
     >
-      <div className="max-w-6xl mx-auto px-5 md:px-10 h-[60px] flex items-center justify-between">
-        <button
-          onClick={() => scrollTo("hero")}
-          className="flex items-center gap-2 group"
-        >
-          <div
-            className="w-7 h-7 rounded-lg flex items-center justify-center transition-all duration-200 group-hover:scale-105"
-            style={{
-              background: tintBg(A),
-              border: `1px solid ${tintLine(A)}`,
-            }}
-          >
-            <Smartphone size={13} style={{ color: A }} />
-          </div>
-          <span className="font-mono text-xs text-ink-dim group-hover:text-ink-soft transition-colors">
-            {PROFILE.name.split(" ")[0].toLowerCase()}
-            <span style={{ color: A }}>.</span>dev
-          </span>
-        </button>
-
+      <div className="max-w-6xl mx-auto px-5 md:px-10 h-[46px] flex items-center justify-end">
         <nav className="hidden md:flex items-center gap-0.5">
           {links.map((l) => {
             const on = active === l.toLowerCase();
@@ -1229,44 +1061,13 @@ function Nav() {
                     }}
                   />
                 )}
-                {t(l)}
+                {l}
               </button>
             );
           })}
-          <div className="w-px h-4 bg-hair mx-2" />
-          <a
-            href={PROFILE.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-2 text-ink-dim hover:text-ink-mute rounded-lg hover:bg-elevate transition-all"
-            aria-label="GitHub"
-          >
-            <Github size={14} />
-          </a>
-          <a
-            href={PROFILE.gitlab}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-2 text-ink-dim hover:text-[#FC6D26] rounded-lg hover:bg-elevate transition-all"
-            aria-label="GitLab"
-          >
-            <GitLabIcon size={14} />
-          </a>
-          <LangToggle className="ml-2" />
-          <ThemeToggle theme={theme} onToggle={toggle} className="ml-2" />
         </nav>
 
-        <button
-          onClick={() => scrollTo("contact")}
-          className="hidden md:flex items-center gap-1.5 text-xs px-4 py-2 rounded-lg font-semibold text-white transition-all duration-200 hover:brightness-110 active:scale-95"
-          style={{ background: A }}
-        >
-          {t("Hire me")} <ArrowUpRight size={11} />
-        </button>
-
         <div className="md:hidden flex items-center gap-3">
-          <LangToggle />
-          <ThemeToggle theme={theme} onToggle={toggle} />
           <button
             type="button"
             className="text-ink-dim hover:text-ink-soft p-1"
@@ -1312,17 +1113,9 @@ function Nav() {
               className="text-left py-2.5 px-3 text-xs font-mono text-ink-dim hover:text-ink-soft rounded-lg hover:bg-elevate transition-all"
               style={{ WebkitTapHighlightColor: "transparent" }}
             >
-              {t(l)}
+              {l}
             </button>
           ))}
-          <button
-            type="button"
-            onClick={() => go("contact")}
-            className="mt-2 py-2.5 px-3 text-xs font-semibold text-white rounded-lg"
-            style={{ background: A, WebkitTapHighlightColor: "transparent" }}
-          >
-            {t("Hire me")}
-          </button>
         </div>
       </motion.div>
     </motion.header>
@@ -1330,20 +1123,6 @@ function Nav() {
 }
 
 // ─── Hero ─────────────────────────────────────────────────────────────────────
-
-function AnimatedCursor() {
-  const [on, setOn] = useState(true);
-  useEffect(() => {
-    const t = setInterval(() => setOn((v) => !v), 530);
-    return () => clearInterval(t);
-  }, []);
-  return (
-    <span
-      className="inline-block w-[2px] h-[0.85em] align-middle ml-0.5 translate-y-[-1px] transition-opacity duration-75"
-      style={{ background: A, opacity: on ? 1 : 0 }}
-    />
-  );
-}
 
 function StatCounter({
   target,
@@ -1354,39 +1133,34 @@ function StatCounter({
   suffix?: string;
   label: string;
 }) {
-  const { t } = useLang();
   const ref = useRef(null);
   const inView = useInView(ref, { once: true });
   const val = useCount(target, inView);
   return (
-    <div
-      ref={ref}
-      className="text-center bg-elevate rounded-xl py-3 border border-hair"
-    >
+    <div ref={ref} className="text-center px-2 py-1">
       <p
-        className="font-bold text-ink-strong"
+        className="font-bold text-ink-strong tabular-nums"
         style={{
           fontFamily: "var(--font-display)",
-          fontSize: "1.5rem",
+          fontSize: "clamp(1.35rem, 2.5vw, 1.65rem)",
           lineHeight: 1,
         }}
       >
         {val}
         {suffix}
       </p>
-      <p className="text-[9px] font-mono text-ink-dim mt-1">
-        {t(label)}
+      <p className="text-[10px] font-mono text-ink-dim mt-1 truncate">
+        {label}
       </p>
     </div>
   );
 }
 
 function HeroSection() {
-  const { t } = useLang();
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col justify-center pt-[60px] overflow-hidden"
+      className="relative pt-[44px] pb-10 md:pt-[46px] md:pb-14 overflow-hidden"
     >
       {/* ambient glow */}
       <div
@@ -1418,184 +1192,186 @@ function HeroSection() {
         }}
       />
 
-      <div className="relative max-w-6xl mx-auto px-5 md:px-10 w-full py-16 md:py-0">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-center">
-          {/* LEFT */}
-          <div className="order-2 lg:order-1">
+      <div className="relative max-w-6xl mx-auto px-5 md:px-10 w-full pt-0 pb-4 sm:pt-0 sm:pb-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
+          {/* LEFT — editorial intro + metrics strip + actions */}
+          <div className="order-2 lg:order-1 lg:col-span-7 text-center lg:text-left">
             <motion.div
               initial="hidden"
               animate="show"
-              variants={stagger(0.1)}
+              variants={stagger(0.08)}
+              className="flex flex-col items-center lg:items-start"
             >
-              {/* badge */}
-              <motion.div variants={fadeUp} className="mb-7">
-                <div
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border"
-                  style={{
-                    borderColor: tintLine("#10B981"),
-                    background: tintBg("#10B981"),
-                  }}
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
-                  <span className="font-mono text-[11px] text-[#10B981]/80">
-                    {t("Available for work")}
-                  </span>
-                </div>
-              </motion.div>
-
-              {/* name */}
-              <motion.h1
-                variants={fadeUp}
-                className="leading-[0.86] tracking-tight mb-5"
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontSize: "clamp(3.8rem, 10vw, 7.5rem)",
-                  fontWeight: 800,
-                }}
-              >
-                <span className="block text-ink-strong">
-                  {PROFILE.name
-                    .split(" ")
-                    .slice(0, 2)
-                    .join(" ")
-                    .toUpperCase()}
-                </span>
-                <span
-                  className="block"
-                  style={{ color: "var(--accent-dim)" }}
-                >
-                  {PROFILE.name
-                    .split(" ")
-                    .slice(2)
-                    .join(" ")
-                    .toUpperCase()}
-                </span>
-              </motion.h1>
-
-              {/* role */}
+              {/* role eyebrow */}
               <motion.div
                 variants={fadeUp}
-                className="flex items-center gap-2 mb-5"
+                className="flex items-center gap-2.5 mb-3.5"
               >
                 <div
-                  className="w-5 h-px"
+                  className="w-6 h-px"
                   style={{ background: A }}
                 />
-                <p
-                  className="font-mono text-sm"
+                <span
+                  className="font-mono text-xs sm:text-sm font-semibold tracking-wide"
                   style={{ color: A }}
                 >
-                  {t(PROFILE.role)}
-                </p>
+                  {PROFILE.role}
+                </span>
               </motion.div>
+
+              {/* editorial display statement */}
+              <motion.h1
+                variants={fadeUp}
+                className="text-ink-strong font-bold tracking-tight leading-[0.95] mb-4 max-w-xl"
+                style={{
+                  fontFamily: "var(--font-display)",
+                  fontSize: "clamp(2.25rem, 4.6vw, 4.1rem)",
+                }}
+              >
+                Shipping live{" "}
+                <span style={{ color: "var(--accent-dim)" }}>
+                  Web &amp; Mobile
+                </span>{" "}
+                systems end to end.
+              </motion.h1>
 
               <motion.p
                 variants={fadeUp}
-                className="text-sm text-ink-mute leading-relaxed mb-6 max-w-md"
+                className="text-sm sm:text-[15px] text-ink-mute leading-relaxed mb-6 max-w-lg"
               >
-                {t(PROFILE.tagline)}
+                {PROFILE.tagline}
               </motion.p>
 
+              {/* hairline-divided metrics strip */}
               <motion.div
                 variants={fadeUp}
-                className="flex items-center gap-1.5 mb-8 font-mono text-[11px] text-ink-dim"
+                className="w-full max-w-md grid grid-cols-3 divide-x divide-hair rounded-2xl border border-hair bg-surface py-2.5 px-2 mb-6"
               >
-                <MapPin size={11} /> {t(PROFILE.location)}
+                <StatCounter
+                  target={2024}
+                  suffix=""
+                  label="started"
+                />
+                <StatCounter
+                  target={3}
+                  suffix=""
+                  label="roles & ventures"
+                />
+                <StatCounter
+                  target={10}
+                  suffix="+"
+                  label="projects"
+                />
               </motion.div>
 
-              {/* CTAs */}
+              {/* core stack pills */}
               <motion.div
                 variants={fadeUp}
-                className="flex flex-wrap gap-3 mb-10"
+                className="flex flex-wrap justify-center lg:justify-start gap-1.5 mb-7"
               >
-                <motion.button
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
-                  onClick={() => scrollTo("projects")}
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-white transition-all"
-                  style={{ background: A }}
-                >
-                  {t("View projects")} <ArrowUpRight size={14} />
-                </motion.button>
+                {[
+                  "Flutter & Dart",
+                  "React Native",
+                  "Next.js & TS",
+                  "PHP Laravel",
+                  "PostgreSQL",
+                  "Docker & AWS",
+                ].map((s) => (
+                  <Pill key={s}>{s}</Pill>
+                ))}
+              </motion.div>
+
+              {/* Resume CTA + social links */}
+              <motion.div
+                variants={fadeUp}
+                className="flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-5"
+              >
                 <motion.a
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
                   href="/556_resume.pdf"
                   download="BhoneMyatHein_Resume.pdf"
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-lg border text-ink-mute text-sm hover:text-ink-soft transition-all"
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl border bg-surface text-ink-soft text-sm font-medium hover:text-ink-strong hover:border-hair-2 transition-all"
                   style={{
                     borderColor: "var(--hair-2)",
                   }}
                 >
-                  <Download size={14} /> {t("Resume")}
+                  <Download size={14} /> {"Download Resume"}
                 </motion.a>
-              </motion.div>
-
-              {/* social */}
-              <motion.div
-                variants={fadeUp}
-                className="flex items-center gap-5"
-              >
-                {[
-                  {
-                    href: PROFILE.github,
-                    icon: <Github size={14} />,
-                    label: "GitHub",
-                  },
-                  {
-                    href: PROFILE.gitlab,
-                    icon: <GitLabIcon size={14} />,
-                    label: "GitLab",
-                  },
-                  {
-                    href: PROFILE.linkedin,
-                    icon: <Linkedin size={14} />,
-                    label: "LinkedIn",
-                  },
-                  {
-                    href: `mailto:${PROFILE.email}`,
-                    icon: <Mail size={14} />,
-                    label: "Email",
-                  },
-                ].map((s) => (
-                  <motion.a
-                    key={s.label}
-                    whileHover={{ y: -2 }}
-                    href={s.href}
-                    target={
-                      s.href.startsWith("http")
-                        ? "_blank"
-                        : undefined
-                    }
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-xs text-ink-dim hover:text-ink-mute transition-colors"
-                  >
-                    {s.icon} {s.label}
-                  </motion.a>
-                ))}
+                <div className="flex items-center gap-4">
+                  {[
+                    {
+                      href: PROFILE.github,
+                      icon: <Github size={14} />,
+                      label: "GitHub",
+                    },
+                    {
+                      href: PROFILE.gitlab,
+                      icon: <GitLabIcon size={14} />,
+                      label: "GitLab",
+                    },
+                    {
+                      href: `mailto:${PROFILE.email}`,
+                      icon: <Mail size={14} />,
+                      label: "Email",
+                    },
+                  ].map((s) => (
+                    <motion.a
+                      key={s.label}
+                      whileHover={{ y: -2 }}
+                      href={s.href}
+                      target={s.href.startsWith("http") ? "_blank" : undefined}
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1.5 text-xs font-mono text-ink-dim hover:text-ink-soft transition-colors"
+                    >
+                      {s.icon}
+                      <span>{s.label}</span>
+                    </motion.a>
+                  ))}
+                </div>
               </motion.div>
             </motion.div>
           </div>
 
-          {/* RIGHT — profile card */}
-          <div className="order-1 lg:order-2 flex justify-center lg:justify-end">
+          {/* RIGHT — framed portrait card */}
+          <div className="order-1 lg:order-2 lg:col-span-5 flex justify-center lg:justify-end">
             <ProfileCard />
           </div>
         </div>
 
         {/* scroll hint */}
         <motion.button
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
+          type="button"
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.9, duration: 0.45 }}
+          whileHover={{ y: 2 }}
+          whileTap={{ scale: 0.96 }}
           onClick={() => scrollTo("about")}
-          className="mt-14 flex items-center gap-2 text-xs text-ink-faint hover:text-ink-mute transition-colors font-mono group"
+          className="mt-8 mx-auto lg:mx-0 flex items-center gap-2 text-xs text-ink-dim hover:text-ink-soft transition-colors font-mono group"
         >
-          <ChevronDown
-            size={13}
-            className="group-hover:translate-y-0.5 transition-transform"
-          />
-          {t("scroll to explore")}
+          <motion.span
+            animate={{ y: [0, 4, 0], opacity: [0.55, 1, 0.55] }}
+            transition={{
+              duration: 1.6,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="inline-flex items-center"
+            style={{ color: A }}
+          >
+            <ChevronDown size={14} />
+          </motion.span>
+          <motion.span
+            animate={{ opacity: [0.65, 1, 0.65] }}
+            transition={{
+              duration: 2.2,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          >
+            {"scroll to explore"}
+          </motion.span>
         </motion.button>
       </div>
     </section>
@@ -1603,7 +1379,6 @@ function HeroSection() {
 }
 
 function ProfileCard() {
-  const { t } = useLang();
   const [tick, setTick] = useState(true);
   useEffect(() => {
     const t = setInterval(() => setTick((b) => !b), 540);
@@ -1612,14 +1387,14 @@ function ProfileCard() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.95, y: 20 }}
+      initial={{ opacity: 0, scale: 0.96, y: 18 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{
         duration: 0.65,
-        delay: 0.25,
+        delay: 0.15,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="relative w-full max-w-[310px]"
+      className="relative w-full max-w-[280px] sm:max-w-[310px] lg:max-w-[325px]"
     >
       <motion.div
         animate={{ y: [0, -6, 0] }}
@@ -1637,17 +1412,17 @@ function ProfileCard() {
           }}
         >
           {/* photo */}
-          <div className="relative w-full aspect-[4/5] bg-surface-3 overflow-hidden">
+          <div className="relative w-full aspect-[4/4.2] bg-surface-3 overflow-hidden">
             <img
               src={PROFILE.photo}
               alt={PROFILE.name}
-              className="w-full h-full object-cover object-top transition-all duration-500 hover:scale-105"
+              className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(to top, var(--surface) 0%, transparent 50%)",
+                  "linear-gradient(to top, var(--surface) 0%, transparent 45%)",
               }}
             />
             {/* online dot */}
@@ -1667,60 +1442,34 @@ function ProfileCard() {
                 }}
               />
               <span className="text-[10px] font-mono text-ink-mute">
-                {t("online")}
+                {"online"}
               </span>
             </div>
           </div>
 
-          {/* info */}
-          <div className="px-5 pb-5 -mt-1">
-            <h3
-              className="text-ink-strong font-bold mb-0.5"
+          {/* identity + location + current focus */}
+          <div className="px-5 pt-1 pb-7 -mt-2">
+            <h2
+              className="text-ink-strong font-bold leading-tight mb-1.5"
               style={{
                 fontFamily: "var(--font-display)",
-                fontSize: "1.3rem",
+                fontSize: "1.6rem",
               }}
             >
               {PROFILE.name}
-            </h3>
-            <p
-              className="text-xs font-mono mb-4"
-              style={{ color: "var(--accent-soft)" }}
-            >
-              {t(PROFILE.role)}
+            </h2>
+            <p className="flex items-center gap-1.5 font-mono text-[11px] text-ink-dim mb-5">
+              <MapPin size={11} style={{ color: A }} />
+              {PROFILE.location}
             </p>
 
-            {/* stats */}
-            <div className="grid grid-cols-3 gap-2 mb-4">
-              <StatCounter
-                target={2024}
-                suffix=""
-                label="started"
-              />
-              <StatCounter
-                target={5}
-                suffix=""
-                label="state tools"
-              />
-              <StatCounter
-                target={10}
-                suffix="+"
-                label="projects"
-              />
-            </div>
-
-            {/* pills */}
-            <div className="flex flex-wrap gap-1.5">
-              {[
-                "Architecture",
-                "State Management",
-                "Offline-First",
-                "IoT & APIs",
-                "Testing",
-                "Git",
-              ].map((s) => (
-                <Pill key={s}>{s}</Pill>
-              ))}
+            <div className="pt-4 pb-1 border-t border-hair flex items-center justify-between gap-2 text-[11px] font-mono">
+              <span className="text-ink-faint uppercase tracking-wider shrink-0">
+                Local Time
+              </span>
+              <span className="text-ink-dim">
+                <LocalTime />
+              </span>
             </div>
           </div>
         </div>
@@ -1729,400 +1478,115 @@ function ProfileCard() {
   );
 }
 
-// ─── BLoC & Auth Form Showcase ────────────────────────────────────────────────
+// ─── Published Apps & Websites Showcase ───────────────────────────────────────
 
-function BlocAuthShowcase() {
-  const [activeTab, setActiveTab] = useState<"ui" | "bloc" | "state">("ui");
-  const [authState, setAuthState] = useState<"initial" | "loading" | "success">("initial");
-  const [email, setEmail] = useState("556bhonemyathein@gmail.com");
-  const [password, setPassword] = useState("flutter_dev_2026");
-  const [showPassword, setShowPassword] = useState(false);
-  const [copied, setCopied] = useState(false);
-
-  const simulateLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (authState === "loading") return;
-    setAuthState("loading");
-    setTimeout(() => {
-      setAuthState("success");
-    }, 850);
-  };
-
-  const resetAuth = () => {
-    setAuthState("initial");
-  };
-
-  const handleCopy = (lines: { s: string }[]) => {
-    const raw = lines.map((l) => l.s).join("\n");
-    navigator.clipboard.writeText(raw);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+function PublishedShowcase() {
+  const published = PROJECTS.filter(
+    (p) => p.apkPure || p.live || p.status.toLowerCase().includes("live"),
+  );
 
   return (
-    <div className="rounded-2xl border border-hair bg-surface-2 overflow-hidden shadow-sm transition-all">
-      {/* Window Titlebar */}
+    <div
+      className="rounded-2xl border border-hair bg-surface overflow-hidden"
+      style={{ boxShadow: "var(--shadow-card)" }}
+    >
       <div
-        className="px-3 py-2.5 sm:px-4 sm:py-3 border-b border-hair flex flex-col gap-2.5"
-        style={{ background: "var(--surface)" }}
-      >
-        {/* Row 1: Window Controls + File Label + Pill */}
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1.5 shrink-0">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
-            </div>
-            <span className="text-[11px] font-mono text-ink-faint hidden xs:inline">
-              flutter_auth_simulation
-            </span>
-          </div>
+        className="h-[3px]"
+        style={{
+          background: `linear-gradient(90deg, ${A}, #10B981, transparent)`,
+        }}
+      />
 
-          <div className="flex items-center gap-1.5 shrink-0">
-            {activeTab !== "ui" && (
-              <button
-                type="button"
-                onClick={() =>
-                  handleCopy(activeTab === "bloc" ? CODE_LINES : STATE_CODE_LINES)
-                }
-                className="flex items-center gap-1 px-2 py-1 rounded-md hover:bg-elevate text-ink-dim hover:text-ink-mute text-[10px] font-mono transition-colors"
-                title="Copy code"
-                aria-label="Copy code"
-              >
-                {copied ? (
-                  <Check size={12} className="text-emerald-500" />
-                ) : (
-                  <Copy size={12} />
-                )}
-                <span className="hidden sm:inline">{copied ? "Copied" : "Copy"}</span>
-              </button>
-            )}
-            <Pill color={A}>BLoC 8.1</Pill>
-          </div>
+      <div className="p-5 border-b border-hair flex items-center justify-between gap-3">
+        <div>
+          <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-ink-faint">
+            Shipped &amp; Live
+          </p>
+          <p className="text-sm font-bold text-ink-strong mt-0.5">
+            Published Apps &amp; Websites
+          </p>
         </div>
-
-        {/* Row 2: Responsive Segmented Control Tabs */}
-        <div className="grid grid-cols-3 gap-1 bg-elevate p-1 rounded-xl border border-hair text-[11px] sm:text-xs font-mono">
-          <button
-            type="button"
-            onClick={() => setActiveTab("ui")}
-            className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg font-medium transition-all ${activeTab === "ui"
-                ? "bg-surface text-ink-strong shadow-xs font-semibold"
-                : "text-ink-dim hover:text-ink-mute"
-              }`}
-            style={activeTab === "ui" ? { color: "var(--accent-soft)" } : {}}
-          >
-            <Smartphone size={12} className="shrink-0" />
-            <span className="truncate">Auth UI</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("bloc")}
-            className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg font-medium transition-all ${activeTab === "bloc"
-                ? "bg-surface text-ink-strong shadow-xs font-semibold"
-                : "text-ink-dim hover:text-ink-mute"
-              }`}
-            style={activeTab === "bloc" ? { color: "var(--accent-soft)" } : {}}
-          >
-            <Code2 size={12} className="shrink-0" />
-            <span className="truncate">auth_bloc</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("state")}
-            className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg font-medium transition-all ${activeTab === "state"
-                ? "bg-surface text-ink-strong shadow-xs font-semibold"
-                : "text-ink-dim hover:text-ink-mute"
-              }`}
-            style={activeTab === "state" ? { color: "var(--accent-soft)" } : {}}
-          >
-            <Layers size={12} className="shrink-0" />
-            <span className="truncate">auth_state</span>
-          </button>
-        </div>
+        <span
+          className="inline-flex items-center gap-1.5 text-[10px] font-mono px-2.5 py-1 rounded-full border shrink-0"
+          style={{
+            borderColor: tintLine("#10B981"),
+            background: tintBg("#10B981"),
+            color: tintText("#10B981"),
+          }}
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
+          APKPure · Web
+        </span>
       </div>
 
-      {/* Tab 1: Interactive Flutter Auth Form UI */}
-      {activeTab === "ui" && (
-        <div className="p-3 sm:p-5 flex flex-col items-center justify-center">
-          {/* Simulated Mobile Device Screen */}
-          <div
-            className="w-full max-w-[360px] rounded-2xl border border-hair bg-surface shadow-md overflow-hidden transition-all"
-            style={{ borderColor: tintLine(A) }}
-          >
-            {/* Mobile Status Bar */}
-            <div className="px-4 pt-3 pb-2 flex items-center justify-between text-[11px] font-mono text-ink-faint border-b border-hair/60 bg-surface">
-              <span className="font-semibold text-ink-dim text-[11px]">9:41</span>
-              {/* Dynamic Island / Notch */}
-              <div className="w-16 h-3.5 bg-elevate rounded-full border border-hair/80 flex items-center justify-center">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              </div>
-              <div className="flex items-center gap-1.5 text-ink-dim">
-                <Wifi size={11} />
-                <Battery size={13} />
-              </div>
-            </div>
+      <div className="p-4 sm:p-5 space-y-2.5">
+        {published.map((p) => {
+          const href = p.apkPure ?? p.live;
+          const shortTitle = p.title.replace(/\s*[—–-].*$/, "");
+          const subLabel = p.apkPure
+            ? p.releaseMeta ?? "APKPure · Android"
+            : p.live
+              ? p.live.replace(/^https?:\/\//, "")
+              : "Web (Vercel + Neon) · Android (APKPure)";
 
-            {/* Screen Content */}
-            <div className="p-4 sm:p-5">
-              {/* Mobile Header */}
-              <div className="text-center mb-4">
-                <div
-                  className="w-10 h-10 rounded-2xl mx-auto flex items-center justify-center mb-2 shadow-xs"
-                  style={{
-                    background: tintBg(A),
-                    border: `1px solid ${tintLine(A)}`,
-                  }}
-                >
-                  <Lock size={18} style={{ color: A }} />
+          return (
+            <div
+              key={p.title}
+              className="flex items-center gap-3.5 p-3 rounded-xl border border-hair bg-surface-2 hover:border-hair-2 transition-colors group"
+            >
+              <ProjectIcon project={p} size={46} />
+
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2">
+                  <p className="text-xs sm:text-sm font-semibold text-ink-strong truncate">
+                    {shortTitle}
+                  </p>
+                  <span
+                    className="text-[9px] font-mono px-1.5 py-0.5 rounded-full border shrink-0"
+                    style={{
+                      borderColor: tintLine(p.accent),
+                      background: tintBg(p.accent),
+                      color: tintText(p.accent),
+                    }}
+                  >
+                    {p.apkPure ? "APKPure" : p.live ? "Live Web" : "Live"}
+                  </span>
                 </div>
-                <h4 className="text-sm sm:text-base font-bold text-ink-strong tracking-tight">
-                  Mobile Authentication
-                </h4>
-                <p className="text-[11px] text-ink-dim mt-0.5">
-                  BlocProvider · Event-driven Architecture
+                <p className="text-[11px] font-mono text-ink-dim truncate mt-0.5">
+                  {subLabel}
                 </p>
               </div>
 
-              {/* Live State Badge */}
-              <div className="mb-4 flex items-center justify-between p-2.5 rounded-xl bg-surface-2 border border-hair text-xs">
-                <div className="flex items-center gap-1.5 text-[10px] font-mono text-ink-dim">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
-                  <span>State:</span>
-                </div>
-                <span
-                  className="font-mono text-[10px] font-semibold px-2.5 py-0.5 rounded-md transition-all duration-200"
-                  style={
-                    authState === "initial"
-                      ? {
-                        background: tintBg(A),
-                        color: tintText(A),
-                        border: `1px solid ${tintLine(A)}`,
-                      }
-                      : authState === "loading"
-                        ? {
-                          background: "rgba(245, 158, 11, 0.15)",
-                          color: "#F59E0B",
-                          border: "1px solid rgba(245, 158, 11, 0.3)",
-                        }
-                        : {
-                          background: "rgba(16, 185, 129, 0.15)",
-                          color: "#10B981",
-                          border: "1px solid rgba(16, 185, 129, 0.3)",
-                        }
-                  }
+              {href ? (
+                <motion.a
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.96 }}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open ${shortTitle}`}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-hair bg-surface text-[11px] font-mono text-ink-dim hover:text-ink-strong hover:border-hair-2 transition-colors shrink-0"
                 >
-                  {authState === "initial" && "AuthInitial()"}
-                  {authState === "loading" && "AuthLoading()..."}
-                  {authState === "success" && "AuthSuccess(user)"}
+                  {p.apkPure ? <Smartphone size={12} /> : <Globe size={12} />}
+                  <span className="hidden xs:inline">
+                    {p.apkPure ? "APK" : "Visit"}
+                  </span>
+                  <ArrowUpRight size={11} />
+                </motion.a>
+              ) : (
+                <span className="text-[10px] font-mono text-ink-faint shrink-0 px-2">
+                  2026
                 </span>
-              </div>
-
-              {/* Form or Success State with AnimatePresence */}
-              <AnimatePresence mode="wait">
-                {authState !== "success" ? (
-                  <motion.form
-                    key="auth-form"
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.15 }}
-                    onSubmit={simulateLogin}
-                    className="space-y-3"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-1">
-                        <label className="text-[11px] font-medium text-ink-dim">
-                          Email Address
-                        </label>
-                        <span className="text-[10px] font-mono text-ink-faint">
-                          valid format
-                        </span>
-                      </div>
-                      <div className="relative">
-                        <Mail
-                          size={14}
-                          className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-faint pointer-events-none"
-                        />
-                        <input
-                          type="email"
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          required
-                          className="w-full h-10 bg-surface-2 border border-hair rounded-xl pl-9 pr-3 text-xs sm:text-sm text-ink-strong focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20 focus:border-[var(--accent)] transition-all"
-                          placeholder="you@example.com"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <div className="flex items-center justify-between mb-1">
-                        <label className="text-[11px] font-medium text-ink-dim">
-                          Password
-                        </label>
-                        <span className="text-[10px] font-mono text-ink-faint">
-                          min 6 chars
-                        </span>
-                      </div>
-                      <div className="relative">
-                        <Lock
-                          size={14}
-                          className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-faint pointer-events-none"
-                        />
-                        <input
-                          type={showPassword ? "text" : "password"}
-                          value={password}
-                          onChange={(e) => setPassword(e.target.value)}
-                          required
-                          className="w-full h-10 bg-surface-2 border border-hair rounded-xl pl-9 pr-10 text-xs sm:text-sm text-ink-strong focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20 focus:border-[var(--accent)] transition-all"
-                          placeholder="Password"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => setShowPassword(!showPassword)}
-                          className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-ink-faint hover:text-ink-dim transition-colors"
-                          title={showPassword ? "Hide password" : "Show password"}
-                          aria-label={showPassword ? "Hide password" : "Show password"}
-                        >
-                          {showPassword ? <EyeOff size={14} /> : <Eye size={14} />}
-                        </button>
-                      </div>
-                    </div>
-
-                    <motion.button
-                      whileHover={{ scale: 1.01 }}
-                      whileTap={{ scale: 0.98 }}
-                      type="submit"
-                      disabled={authState === "loading"}
-                      className="w-full h-10 sm:h-11 rounded-xl text-xs sm:text-sm font-semibold text-white flex items-center justify-center gap-2 transition-all shadow-sm active:opacity-90 mt-1"
-                      style={{
-                        background:
-                          authState === "loading" ? "var(--ink-faint)" : A,
-                      }}
-                    >
-                      {authState === "loading" ? (
-                        <>
-                          <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                          <span>Emitting AuthLoading()...</span>
-                        </>
-                      ) : (
-                        <>
-                          <Play size={13} fill="white" />
-                          <span>Dispatch LoginRequested</span>
-                        </>
-                      )}
-                    </motion.button>
-                  </motion.form>
-                ) : (
-                  <motion.div
-                    key="auth-success"
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.96 }}
-                    transition={{ duration: 0.2 }}
-                    className="p-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-center space-y-2.5"
-                  >
-                    <div className="w-9 h-9 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center mx-auto shadow-xs">
-                      <Check size={18} />
-                    </div>
-                    <div>
-                      <p className="text-xs sm:text-sm font-bold text-ink-strong">
-                        Authenticated as Bhone Myat Hein
-                      </p>
-                      <p className="text-[10px] font-mono text-ink-dim mt-0.5">
-                        Session token cached in SecureStorage
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={resetAuth}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-hair bg-surface text-[10px] font-mono text-ink-dim hover:text-ink-mute transition-colors shadow-xs"
-                    >
-                      <RotateCcw size={11} />
-                      <span>Reset to AuthInitial</span>
-                    </button>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              {/* Micro Architecture Details */}
-              <div className="mt-4 pt-3 border-t border-hair space-y-1 text-[10px] font-mono text-ink-faint">
-                <div className="flex items-center justify-between">
-                  <span>Pattern:</span>
-                  <span className="text-ink-dim">BlocProvider + BlocConsumer</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span>Security:</span>
-                  <span className="text-ink-dim">Dio Interceptor + Keystore</span>
-                </div>
-              </div>
+              )}
             </div>
-          </div>
-        </div>
-      )}
+          );
+        })}
+      </div>
 
-      {/* Tab 2: auth_bloc.dart */}
-      {activeTab === "bloc" && (
-        <div className="p-3.5 sm:p-4 overflow-x-auto max-h-[460px]">
-          {CODE_LINES.map((line, i) => (
-            <div
-              key={i}
-              className="flex gap-2.5 sm:gap-3 leading-[1.6] text-[11px] sm:text-xs font-mono"
-            >
-              <span className="text-[10px] text-ink-faint w-5 text-right shrink-0 select-none">
-                {i + 1}
-              </span>
-              <span
-                className="whitespace-pre"
-                style={{
-                  color:
-                    LINE_COLOR[line.t] ?? LINE_COLOR.normal,
-                }}
-              >
-                {line.s || " "}
-              </span>
-            </div>
-          ))}
-          <div className="px-0 pt-2 pb-2 flex items-center gap-3">
-            <span className="font-mono text-[10px] text-ink-faint w-5 text-right">
-              {CODE_LINES.length + 1}
-            </span>
-            <AnimatedCursor />
-          </div>
-        </div>
-      )}
-
-      {/* Tab 3: auth_state.dart */}
-      {activeTab === "state" && (
-        <div className="p-3.5 sm:p-4 overflow-x-auto max-h-[460px]">
-          {STATE_CODE_LINES.map((line, i) => (
-            <div
-              key={i}
-              className="flex gap-2.5 sm:gap-3 leading-[1.6] text-[11px] sm:text-xs font-mono"
-            >
-              <span className="text-[10px] text-ink-faint w-5 text-right shrink-0 select-none">
-                {i + 1}
-              </span>
-              <span
-                className="whitespace-pre"
-                style={{
-                  color:
-                    LINE_COLOR[line.t] ?? LINE_COLOR.normal,
-                }}
-              >
-                {line.s || " "}
-              </span>
-            </div>
-          ))}
-          <div className="px-0 pt-2 pb-2 flex items-center gap-3">
-            <span className="font-mono text-[10px] text-ink-faint w-5 text-right">
-              {STATE_CODE_LINES.length + 1}
-            </span>
-            <AnimatedCursor />
-          </div>
-        </div>
-      )}
+      <div className="px-5 pb-4 pt-1 flex items-center justify-between text-[10px] font-mono text-ink-faint">
+        <span>2 APKPure releases · 2 Live web platforms</span>
+        <span>{published.length} shipped</span>
+      </div>
     </div>
   );
 }
@@ -2130,50 +1594,92 @@ function BlocAuthShowcase() {
 // ─── About ────────────────────────────────────────────────────────────────────
 
 function AboutSection() {
-  const { t } = useLang();
   return (
-    <section id="about" className="py-24 md:py-32">
+    <section id="about" className="py-14 md:py-20">
       <HR />
-      <div className="max-w-6xl mx-auto px-5 md:px-10 pt-20 md:pt-28">
+      <div className="max-w-6xl mx-auto px-5 md:px-10 pt-10 md:pt-14">
         <SectionLabel
-          index={t("01 — About")}
-          title={t("Who I am")}
-          sub={t("A Flutter specialist building real, functional apps — not just UI samples.")}
+          index={"01 — About"}
+          title={"Who I am"}
+          sub={"Building reliable software across Web, Android, and cloud infrastructure."}
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7 space-y-3">
-            {ABOUT_POINTS.map((pt, i) => (
-              <SlideIn key={i} delay={i * 0.08}>
-                <div className="flex items-start gap-4 p-4 rounded-xl border border-hair bg-elevate hover:border-hair-2 hover:bg-elevate transition-all duration-200">
-                  <div
-                    className="w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5"
+          <div className="lg:col-span-7 space-y-4">
+            {/* Editorial bio card */}
+            <FadeUp>
+              <div className="rounded-2xl border border-hair bg-surface p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-hair">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-ink-faint">
+                    Background &amp; Focus
+                  </span>
+                  <span
+                    className="text-[10px] font-mono px-2.5 py-0.5 rounded-full border"
                     style={{
+                      borderColor: tintLine(A),
                       background: tintBg(A),
-                      border: `1px solid ${tintLine(A)}`,
+                      color: tintText(A),
                     }}
                   >
-                    <Check size={11} style={{ color: A }} />
+                    B.C.S.C. · UCS Meiktila (Jan 2026)
+                  </span>
+                </div>
+                <p className="text-sm sm:text-[15px] text-ink-soft leading-relaxed">
+                  I&apos;m a <span className="font-semibold text-ink-strong">Full-Stack &amp; Cross-Platform Mobile Developer</span> building and publishing production software across Web and Android using Flutter, React Native, Next.js, PHP Laravel, and PostgreSQL.
+                </p>
+                <p className="text-sm text-ink-mute leading-relaxed">
+                  Currently engineering offline POS, enterprise IDMS/SR, and social automation tools at{" "}
+                  <span className="font-medium text-ink-soft">FutureHub Myanmar</span>{" "}
+                  while scaling{" "}
+                  <span className="font-medium text-ink-soft">Blessing Dot Else (BDE Platform)</span>{" "}
+                  — a 24/7 digital top-up platform on Vercel, Neon PostgreSQL, and APKPure.
+                </p>
+              </div>
+            </FadeUp>
+
+            {/* 3-pillar bento grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {ABOUT_PILLARS.map((p, i) => (
+                <FadeUp key={p.eyebrow} delay={0.08 + i * 0.06}>
+                  <div className="rounded-2xl border border-hair bg-surface p-4 h-full flex flex-col">
+                    <span
+                      className="text-[10px] font-mono uppercase tracking-wider mb-1.5"
+                      style={{ color: tintText(p.accent) }}
+                    >
+                      {p.eyebrow}
+                    </span>
+                    <p
+                      className="font-bold text-ink-strong mb-2 leading-snug"
+                      style={{
+                        fontFamily: "var(--font-display)",
+                        fontSize: "1.2rem",
+                      }}
+                    >
+                      {p.title}
+                    </p>
+                    <p className="text-xs text-ink-dim leading-relaxed mt-auto">
+                      {p.detail}
+                    </p>
                   </div>
-                  <p className="text-sm text-ink-mute leading-relaxed">
-                    {t(pt)}
+                </FadeUp>
+              ))}
+            </div>
+
+            {/* AI workflow bar */}
+            <FadeUp delay={0.25}>
+              <div className="p-4 sm:p-5 rounded-2xl border border-hair bg-surface flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <p
+                    className="text-[10px] font-mono tracking-widest uppercase mb-0.5"
+                    style={{ color: "var(--accent-dim)" }}
+                  >
+                    AI-Assisted Workflow
+                  </p>
+                  <p className="text-xs text-ink-dim">
+                    Accelerates iteration — every line reviewed &amp; verified before shipping.
                   </p>
                 </div>
-              </SlideIn>
-            ))}
-
-            <FadeUp delay={0.35}>
-              <div
-                className="p-4 rounded-xl border bg-surface"
-                style={{ borderColor: tintLine(A) }}
-              >
-                <p
-                  className="text-[10px] font-mono tracking-widest uppercase mb-3"
-                  style={{ color: "var(--accent-dim)" }}
-                >
-                  {t("AI-assisted development")}
-                </p>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-1.5 shrink-0">
                   {AI_TOOLS.map((t) => (
                     <Pill key={t} color={A2}>
                       {t}
@@ -2182,41 +1688,10 @@ function AboutSection() {
                 </div>
               </div>
             </FadeUp>
-
-            <FadeUp delay={0.42}>
-              <motion.a
-                whileHover={{ x: 3 }}
-                href={`viber://chat?number=${encodeURIComponent(PROFILE.viber)}`}
-                className="flex items-center gap-4 p-4 rounded-xl border bg-surface hover:border-[#7360F2]/40 transition-colors group"
-                style={{ borderColor: tintLine("#7360F2") }}
-              >
-                <div
-                  className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
-                  style={{
-                    background: tintBg("#7360F2"),
-                    border: `1px solid ${tintLine("#7360F2")}`,
-                  }}
-                >
-                  <Phone size={14} style={{ color: "#7360F2" }} />
-                </div>
-                <div>
-                  <p className="text-[10px] font-mono tracking-widest uppercase text-ink-faint">
-                    Viber
-                  </p>
-                  <p className="text-xs text-ink-mute group-hover:text-ink-mute transition-colors">
-                    +95 9 775 386 728
-                  </p>
-                </div>
-                <ArrowUpRight
-                  size={13}
-                  className="ml-auto text-ink-faint group-hover:text-ink-dim transition-colors"
-                />
-              </motion.a>
-            </FadeUp>
           </div>
 
           <FadeUp className="lg:col-span-5 lg:sticky lg:top-24 self-start w-full" delay={0.15}>
-            <BlocAuthShowcase />
+            <PublishedShowcase />
           </FadeUp>
         </div>
       </div>
@@ -2229,15 +1704,14 @@ function AboutSection() {
 // ─── Experience ───────────────────────────────────────────────────────────────
 
 function ExperienceSection() {
-  const { t } = useLang();
   return (
-    <section id="experience" className="py-24 md:py-32">
+    <section id="experience" className="py-14 md:py-20">
       <HR />
-      <div className="max-w-6xl mx-auto px-5 md:px-10 pt-20 md:pt-28">
+      <div className="max-w-6xl mx-auto px-5 md:px-10 pt-10 md:pt-14">
         <SectionLabel
-          index={t("02 — Experience")}
-          title={t("Where I've worked")}
-          sub={t("Professional experience and ongoing self-directed learning.")}
+          index={"02 — Experience"}
+          title={"Where I've worked"}
+          sub={"Full-stack venture building, production mobile engineering, and enterprise delivery."}
         />
 
         <div className="space-y-5">
@@ -2255,22 +1729,22 @@ function ExperienceSection() {
                       </svg>
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-ink">{t(exp.company)}</p>
-                      <p className="text-xs font-mono" style={{ color: tintText(exp.accent) }}>{t(exp.role)}</p>
+                      <p className="text-sm font-bold text-ink">{exp.company}</p>
+                      <p className="text-xs font-mono" style={{ color: tintText(exp.accent) }}>{exp.role}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 sm:flex-col sm:items-end">
-                    <span className="text-xs font-mono text-ink-dim">{t(exp.period)}</span>
+                    <span className="text-xs font-mono text-ink-dim">{exp.period}</span>
                     <span className="text-[10px] font-mono px-2 py-0.5 rounded-full"
                       style={{ background: tintBg(exp.accent), color: tintTextSoft(exp.accent), border: `1px solid ${tintLine(exp.accent)}` }}>
-                      {t(exp.type)}
+                      {exp.type}
                     </span>
                   </div>
                 </div>
 
                 {/* body */}
                 <div className="px-6 py-5">
-                  <p className="text-xs text-ink-dim leading-relaxed mb-5">{t(exp.description)}</p>
+                  <p className="text-xs text-ink-dim leading-relaxed mb-5">{exp.description}</p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {exp.highlights.map((h, hi) => (
@@ -2278,9 +1752,9 @@ function ExperienceSection() {
                         <div className="rounded-lg border border-hair bg-elevate p-4 hover:border-hair-2 hover:bg-elevate transition-all duration-200">
                           <div className="flex items-center gap-2 mb-2">
                             <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: exp.accent }} />
-                            <p className="text-xs font-semibold text-ink-soft">{t(h.app)}</p>
+                            <p className="text-xs font-semibold text-ink-soft">{h.app}</p>
                           </div>
-                          <p className="text-xs text-ink-dim leading-relaxed mb-3">{t(h.detail)}</p>
+                          <p className="text-xs text-ink-dim leading-relaxed mb-3">{h.detail}</p>
                           <div className="flex flex-wrap gap-1.5">
                             {h.tags.map((t) => <Pill key={t} color={exp.accent}>{t}</Pill>)}
                           </div>
@@ -2302,24 +1776,24 @@ function ExperienceSection() {
 
 /** Brand colours — a neon tube reads as the language it names. */
 const OTHER_TECH: { name: string; neon: string }[] = [
+  { name: "Flutter & Dart", neon: "#02569B" },
+  { name: "React Native", neon: "#0284C7" },
+  { name: "Next.js", neon: "#18181B" },
+  { name: "TypeScript", neon: "#3178C6" },
+  { name: "PHP / Laravel", neon: "#FF2D20" },
+  { name: "PostgreSQL", neon: "#336791" },
+  { name: "MySQL", neon: "#4479A1" },
+  { name: "Prisma ORM", neon: "#2D3748" },
+  { name: "Vercel", neon: "#A855F7" },
+  { name: "AWS EC2", neon: "#FF9900" },
+  { name: "Docker", neon: "#2496ED" },
   { name: "Java", neon: "#F89820" },
   { name: "Kotlin", neon: "#A97BFF" },
   { name: "Swift", neon: "#F05138" },
-  { name: "Objective-C", neon: "#438EFF" },
-  { name: "C++", neon: "#00A3E0" },
-  { name: "HTML5", neon: "#E34F26" },
-  { name: "CSS3", neon: "#33A9DC" },
-  { name: "JavaScript", neon: "#F7DF1E" },
-  { name: "TypeScript", neon: "#3178C6" },
-  { name: "PHP / Laravel", neon: "#FF2D20" },
-  { name: "Odoo", neon: "#C77DB4" },
-  { name: "React", neon: "#61DAFB" },
   { name: "Python", neon: "#4B8BBE" },
-  { name: ".NET", neon: "#8B5CF6" },
 ];
 
 function NeonBoard() {
-  const { t } = useLang();
   return (
     <FadeUp delay={0.35}>
       <div className="mt-4 rounded-xl overflow-hidden neon-board">
@@ -2331,8 +1805,8 @@ function NeonBoard() {
               boxShadow: "0 0 8px #4ADE80",
             }}
           />
-          <p className="neon-label text-[10px] font-mono tracking-widest uppercase text-white/45">
-            {t("Also worked with")}
+          <p className="neon-label text-[10px] font-mono tracking-widest uppercase text-ink-dim">
+            {"Also worked with"}
           </p>
         </div>
 
@@ -2366,66 +1840,16 @@ function NeonBoard() {
 }
 
 function SkillsSection() {
-  const { t } = useLang();
-  const [hovered, setHovered] = useState<string | null>(null);
 
   return (
-    <section id="skills" className="py-24 md:py-32">
+    <section id="skills" className="py-14 md:py-20">
       <HR />
-      <div className="max-w-6xl mx-auto px-5 md:px-10 pt-20 md:pt-28">
+      <div className="max-w-6xl mx-auto px-5 md:px-10 pt-10 md:pt-14">
         <SectionLabel
-          index={t("03 — Skills")}
-          title={t("What I know")}
-          sub={t("I pick the right tool for each project — not just the familiar one.")}
+          index={"03 — Skills"}
+          title={"What I know"}
+          sub={"I pick the right tool for each project — not just the familiar one."}
         />
-
-        {/* SM strip */}
-        <FadeUp delay={0.05}>
-          <div
-            className="mb-8 p-5 rounded-xl border bg-surface"
-            style={{ borderColor: tintLine(A) }}
-          >
-            <p
-              className="text-[10px] font-mono tracking-widest uppercase mb-4"
-              style={{ color: "var(--accent-dim)" }}
-            >
-              {t("State management — all of these")}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {[
-                "setState",
-                "Provider",
-                "Riverpod",
-                "BLoC",
-                "Cubit",
-                "GetX",
-              ].map((sm) => (
-                <motion.button
-                  key={sm}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.97 }}
-                  onHoverStart={() => setHovered(sm)}
-                  onHoverEnd={() => setHovered(null)}
-                  className="px-4 py-2 rounded-lg text-xs font-mono border transition-all duration-150"
-                  style={{
-                    borderColor:
-                      hovered === sm
-                        ? "var(--accent-dim)"
-                        : "var(--hair)",
-                    color:
-                      hovered === sm
-                        ? A
-                        : "var(--ink-dim)",
-                    background:
-                      hovered === sm ? tintBg(A) : "transparent",
-                  }}
-                >
-                  {sm}
-                </motion.button>
-              ))}
-            </div>
-          </div>
-        </FadeUp>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {SKILLS.map((group, i) => (
@@ -2439,7 +1863,7 @@ function SkillsSection() {
         <FadeUp delay={0.3}>
           <div className="mt-4 p-5 rounded-xl bg-surface border border-hair">
             <p className="text-[10px] font-mono tracking-widest uppercase mb-4 text-ink-faint">
-              {t("Architecture patterns")}
+              {"Architecture patterns"}
             </p>
             <div className="flex flex-wrap gap-2">
               {[
@@ -2478,7 +1902,6 @@ function SkillCard({
 }: {
   group: (typeof SKILLS)[number];
 }) {
-  const { t } = useLang();
   return (
     <motion.div
       whileHover={{ y: -3 }}
@@ -2497,7 +1920,7 @@ function SkillCard({
           </span>
         </div>
         <p className="text-xs font-semibold text-ink-mute">
-          {t(group.title)}
+          {group.title}
         </p>
       </div>
       <ul className="space-y-2">
@@ -2534,27 +1957,22 @@ function SkillCard({
  * "has he done offline storage?", "has he touched Firebase?".
  */
 const PROJECT_FILTERS: { label: string; tech: string[] }[] = [
-  { label: "Published & Live", tech: ["APKPure", "Firebase Hosting", "Web / PWA"] },
+  { label: "Published & Live", tech: ["APKPure", "Firebase Hosting", "Web / PWA", "Vercel"] },
+  { label: "Full-Stack Web", tech: ["Next.js", "TypeScript", "Laravel", "PHP / MySQL", "PostgreSQL", "Prisma ORM", "Web / PWA"] },
+  { label: "Mobile & Flutter", tech: ["Flutter", "Dart", "React Native"] },
+  { label: "Offline-first", tech: ["Isar", "Sqflite", "Offline-First"] },
   { label: "IoT & AI", tech: ["ESP32 / IoT", "Gemini AI", "Blynk API"] },
   { label: "Games & Logic", tech: ["OOP Game Engine", "Custom Animations"] },
-  { label: "Full-Stack", tech: ["Laravel", "PHP / MySQL", "Web / PWA"] },
-  { label: "Riverpod", tech: ["Riverpod"] },
+  { label: "REST API", tech: ["Dio", "Retrofit", "REST API", "Laravel"] },
   {
     label: "Firebase",
     tech: ["Firebase", "Firestore", "Firebase Auth", "Firebase Hosting"],
-  },
-  { label: "Offline-first", tech: ["Isar", "Sqflite"] },
-  { label: "REST API", tech: ["Dio", "Retrofit", "REST API", "Laravel"] },
-  {
-    label: "Architecture",
-    tech: ["Clean Architecture", "OOP Game Engine", "MVVM", "GetX", "BLoC"],
   },
 ];
 
 const ALL = "All";
 
 function ProjectsSection() {
-  const { t } = useLang();
   const [active, setActive] = useState(ALL);
   const [open, setOpen] = useState<Project | null>(null);
 
@@ -2582,13 +2000,13 @@ function ProjectsSection() {
   const others = shown.filter((p) => !p.featured);
 
   return (
-    <section id="projects" className="py-24 md:py-32">
+    <section id="projects" className="py-14 md:py-20">
       <HR />
-      <div className="max-w-6xl mx-auto px-5 md:px-10 pt-20 md:pt-28">
+      <div className="max-w-6xl mx-auto px-5 md:px-10 pt-10 md:pt-14">
         <SectionLabel
-          index={t("04 — Projects")}
-          title={t("What I've built")}
-          sub={t("Real projects with real functionality — still building.")}
+          index={"04 — Projects"}
+          title={"What I've built"}
+          sub={"Real projects with real functionality — still building."}
         />
 
         {/* filter chips */}
@@ -2650,7 +2068,7 @@ function ProjectsSection() {
                 <GitLabIcon size={14} />
               </div>
               <p className="text-sm text-ink-dim">
-                {t("More repos and experiments on GitHub & GitLab")}
+                {"More repos and experiments on GitHub & GitLab"}
               </p>
             </div>
             <motion.a
@@ -2667,7 +2085,7 @@ function ProjectsSection() {
                 (e.currentTarget.style.color = "var(--accent-soft)")
               }
             >
-              {t("View all")} <ArrowRight size={11} />
+              {"View all"} <ArrowRight size={11} />
             </motion.a>
           </div>
         </FadeUp>
@@ -2710,7 +2128,6 @@ function FilterChip({
   active: boolean;
   onClick: () => void;
 }) {
-  const { t } = useLang();
   return (
     <button
       type="button"
@@ -2723,7 +2140,7 @@ function FilterChip({
         color: active ? tintText(A) : "var(--ink-dim)",
       }}
     >
-      {t(label)}
+      {label}
       <span
         className="text-[9px]"
         style={{ color: active ? tintText(A) : "var(--ink-faint)" }}
@@ -2923,7 +2340,6 @@ const openOnKey =
   };
 
 function ProjectCardLarge({ project, onOpen }: CardProps) {
-  const { t } = useLang();
   return (
     <motion.div
       whileHover={{ y: -4 }}
@@ -2961,7 +2377,7 @@ function ProjectCardLarge({ project, onOpen }: CardProps) {
                     }}
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    {t("Live on APKPure")}
+                    {"Live on APKPure"}
                   </span>
                 )}
                 {project.live && !project.apkPure && (
@@ -2974,7 +2390,7 @@ function ProjectCardLarge({ project, onOpen }: CardProps) {
                     }}
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse" />
-                    {t("Live Web App")}
+                    {"Live Web App"}
                   </span>
                 )}
               </div>
@@ -2992,7 +2408,7 @@ function ProjectCardLarge({ project, onOpen }: CardProps) {
           <CardActions project={project} onOpen={onOpen} size={14} />
         </div>
         <p className="text-xs text-ink-dim leading-relaxed mb-5">
-          {t(project.description)}
+          {project.description}
         </p>
         <div className="grid grid-cols-2 gap-1.5 mb-5">
           {project.highlights.map((h) => (
@@ -3004,7 +2420,7 @@ function ProjectCardLarge({ project, onOpen }: CardProps) {
                 className="w-1 h-1 rounded-full shrink-0"
                 style={{ background: tintFill(project.accent) }}
               />{" "}
-              {t(h)}
+              {h}
             </div>
           ))}
         </div>
@@ -3026,7 +2442,6 @@ function ProjectCardLarge({ project, onOpen }: CardProps) {
 }
 
 function ProjectCardSmall({ project, onOpen }: CardProps) {
-  const { t } = useLang();
   return (
     <motion.div
       whileHover={{ y: -3 }}
@@ -3060,7 +2475,7 @@ function ProjectCardSmall({ project, onOpen }: CardProps) {
         <CardActions project={project} onOpen={onOpen} size={13} />
       </div>
       <p className="text-xs text-ink-dim leading-relaxed mb-4">
-        {t(project.description)}
+        {project.description}
       </p>
       <div className="flex items-center justify-between">
         <div className="flex flex-wrap gap-1.5">
@@ -3071,7 +2486,7 @@ function ProjectCardSmall({ project, onOpen }: CardProps) {
           ))}
         </div>
         <span className="text-[10px] font-mono text-ink-faint">
-          {t(project.status)}
+          {project.status}
         </span>
       </div>
     </motion.div>
@@ -3086,7 +2501,6 @@ function ProjectDetails({
   project: Project;
   onClose: () => void;
 }) {
-  const { t } = useLang();
   const images = project.images ?? [];
   const total = images.length;
   const [idx, setIdx] = useState(0);
@@ -3117,8 +2531,8 @@ function ProjectDetails({
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
       onClick={onClose}
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8"
-      style={{ background: "color-mix(in srgb, var(--canvas) 75%, black)" }}
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 backdrop-blur-xs"
+      style={{ background: "rgba(28, 22, 34, 0.42)" }}
       role="dialog"
       aria-modal="true"
       aria-label={`${project.title} details`}
@@ -3263,7 +2677,7 @@ function ProjectDetails({
                   }}
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  {t("Live on APKPure")}
+                  {"Live on APKPure"}
                 </span>
               )}
               {project.live && !project.apkPure && (
@@ -3276,7 +2690,7 @@ function ProjectDetails({
                   }}
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse" />
-                  {t("Live Web App")}
+                  {"Live Web App"}
                 </span>
               )}
             </div>
@@ -3293,7 +2707,7 @@ function ProjectDetails({
             <div className="flex items-center gap-3 text-[10px] font-mono text-ink-faint mb-5 flex-wrap">
               <span>{project.year}</span>
               <span className="w-1 h-1 rounded-full bg-current" />
-              <span>{t(project.status)}</span>
+              <span>{project.status}</span>
               {project.apkPure && (
                 <>
                   <span className="w-1 h-1 rounded-full bg-current" />
@@ -3306,7 +2720,7 @@ function ProjectDetails({
                 <>
                   <span className="w-1 h-1 rounded-full bg-current" />
                   <span className="text-violet-400 font-medium">
-                    {t("Live on Firebase Hosting")}
+                    {"Live on Firebase Hosting"}
                   </span>
                 </>
               )}
@@ -3348,18 +2762,18 @@ function ProjectDetails({
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium text-white bg-emerald-600 hover:bg-emerald-500 transition-colors shadow-sm shrink-0"
                 >
                   <Download size={12} />
-                  {t("Download APK")}
+                  {"Download APK"}
                   <ArrowUpRight size={10} />
                 </motion.a>
               </div>
             )}
 
             <p className="text-sm text-ink-dim leading-relaxed mb-6">
-              {t(project.description)}
+              {project.description}
             </p>
 
             <p className="text-[10px] font-mono tracking-[0.2em] uppercase text-ink-faint mb-3">
-              {t("Highlights")}
+              {"Highlights"}
             </p>
             <ul className="space-y-2 mb-6">
               {project.highlights.map((h) => (
@@ -3371,13 +2785,13 @@ function ProjectDetails({
                     className="mt-[6px] w-1 h-1 rounded-full shrink-0"
                     style={{ background: tintFill(project.accent) }}
                   />
-                  {t(h)}
+                  {h}
                 </li>
               ))}
             </ul>
 
             <p className="text-[10px] font-mono tracking-[0.2em] uppercase text-ink-faint mb-3">
-              {t("Tech stack")}
+              {"Tech stack"}
             </p>
             <div className="flex flex-wrap gap-1.5 mb-6">
               {project.tech.map((t) => (
@@ -3401,7 +2815,7 @@ function ProjectDetails({
                     color: "#10B981",
                   }}
                 >
-                  <Download size={13} /> {t("Download APK")}
+                  <Download size={13} /> {"Download APK"}
                   <ArrowUpRight size={11} />
                 </motion.a>
               )}
@@ -3418,7 +2832,7 @@ function ProjectDetails({
                     color: "#A78BFA",
                   }}
                 >
-                  <Globe size={13} /> {t("Live Demo")}
+                  <Globe size={13} /> {"Live Demo"}
                   <ArrowUpRight size={11} />
                 </motion.a>
               )}
@@ -3440,7 +2854,7 @@ function ProjectDetails({
                   ) : (
                     <Github size={13} />
                   )}{" "}
-                  {t(project.repo.includes("gitlab") ? "View on GitLab" : "View source")}
+                  {project.repo.includes("gitlab") ? "View on GitLab" : "View source"}
                   <ArrowUpRight size={11} />
                 </motion.a>
               )}
@@ -3449,7 +2863,7 @@ function ProjectDetails({
                 onClick={onClose}
                 className="inline-flex items-center text-xs font-mono px-4 py-2 rounded-full border border-hair text-ink-dim hover:text-ink transition-colors"
               >
-                {t("Close")}
+                {"Close"}
               </button>
             </div>
           </div>
@@ -3464,18 +2878,17 @@ function ProjectDetails({
 // ─── Credentials ──────────────────────────────────────────────────────────────
 
 function CredentialsSection() {
-  const { t } = useLang();
   return (
-    <section id="credentials" className="py-24 md:py-32">
+    <section id="credentials" className="py-14 md:py-20">
       <HR />
-      <div className="max-w-6xl mx-auto px-5 md:px-10 pt-20 md:pt-28">
+      <div className="max-w-6xl mx-auto px-5 md:px-10 pt-10 md:pt-14">
         <SectionLabel
-          index={t("05 — Credentials")}
-          title={t("Education & Training")}
-          sub={t("Academic background, certifications, and languages.")}
+          index={"05 — Credentials"}
+          title={"Education & Languages"}
+          sub={"Academic background and language proficiency."}
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* Education */}
           <FadeUp className="lg:col-span-1">
             <div className="rounded-xl border border-hair bg-surface p-6 h-full">
@@ -3502,27 +2915,25 @@ function CredentialsSection() {
                   </svg>
                 </div>
                 <p className="text-xs font-semibold text-ink-mute">
-                  {t("Education")}
+                  {"Education"}
                 </p>
               </div>
               {EDUCATION.map((e, i) => (
                 <div key={e.school} className={i > 0 ? "mt-5" : ""}>
                   {e.degree && (
                     <p className="text-sm font-semibold text-ink-soft leading-snug mb-1">
-                      {t(e.degree)}
+                      {e.degree}
                     </p>
                   )}
-                  <p className="text-xs text-ink-dim mb-3">
-                    {t(e.school)}
+                  <p className="text-xs text-ink-dim mb-4">
+                    {e.school}
                   </p>
                   <div className="space-y-2">
                     {[
-                      { label: t("Period"), value: e.period },
                       {
-                        label: t("Graduated"),
-                        value: e.graduated && t(e.graduated),
+                        label: "Graduated",
+                        value: e.graduated && e.graduated,
                       },
-                      { label: "GPA", value: e.gpa },
                     ]
                       .filter((row) => row.value)
                       .map((row) => (
@@ -3542,86 +2953,23 @@ function CredentialsSection() {
                         </div>
                       ))}
                   </div>
+                  {e.thesis && (
+                    <div className="mt-5 pt-4 border-t border-hair">
+                      <p className="text-[10px] font-mono text-ink-faint uppercase tracking-wider mb-1">
+                        {"Capstone Thesis"}
+                      </p>
+                      <p className="text-xs text-ink-dim leading-relaxed">
+                        {e.thesis}
+                      </p>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
           </FadeUp>
 
-          {/* Training & Certs */}
-          <FadeUp delay={0.1} className="lg:col-span-1">
-            <div className="rounded-xl border border-hair bg-surface p-6 h-full">
-              <div className="flex items-center gap-2 mb-5">
-                <div
-                  className="w-7 h-7 rounded-lg flex items-center justify-center"
-                  style={{
-                    background: tintBg("#10B981"),
-                    border: `1px solid ${tintLine("#10B981")}`,
-                  }}
-                >
-                  <svg
-                    width="13"
-                    height="13"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="#10B981"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <rect
-                      x="2"
-                      y="7"
-                      width="20"
-                      height="14"
-                      rx="2"
-                    />
-                    <path d="M16 3H8a2 2 0 0 0-2 2v2h12V5a2 2 0 0 0-2-2z" />
-                  </svg>
-                </div>
-                <p className="text-xs font-semibold text-ink-mute">
-                  {t("Training & Certification")}
-                </p>
-              </div>
-              <div className="space-y-4">
-                {TRAINING.map((tr, i) => (
-                  <SlideIn key={tr.title} delay={i * 0.07}>
-                    <div
-                      className="relative pl-4 border-l-2"
-                      style={{ borderColor: tintLine(A) }}
-                    >
-                      <div
-                        className="absolute -left-[5px] top-1 w-2 h-2 rounded-full"
-                        style={{ background: A }}
-                      />
-                      <p className="text-sm text-ink-soft font-medium leading-snug">
-                        {t(tr.title)}
-                      </p>
-                      <p className="text-xs text-ink-dim mt-0.5">
-                        {t(tr.org)}
-                      </p>
-                      <div className="flex items-center gap-2 mt-1.5">
-                        <span className="text-[10px] font-mono text-ink-dim">
-                          {tr.period}
-                        </span>
-                        <span
-                          className="text-[10px] font-mono px-1.5 py-0.5 rounded"
-                          style={{
-                            background: tintBg(A),
-                            color: "var(--accent-soft)",
-                          }}
-                        >
-                          {t(tr.type)}
-                        </span>
-                      </div>
-                    </div>
-                  </SlideIn>
-                ))}
-              </div>
-            </div>
-          </FadeUp>
-
           {/* Languages */}
-          <FadeUp delay={0.2} className="lg:col-span-1">
+          <FadeUp delay={0.1} className="lg:col-span-1">
             <div className="rounded-xl border border-hair bg-surface p-6 h-full">
               <div className="flex items-center gap-2 mb-5">
                 <div
@@ -3646,7 +2994,7 @@ function CredentialsSection() {
                   </svg>
                 </div>
                 <p className="text-xs font-semibold text-ink-mute">
-                  {t("Languages")}
+                  {"Languages"}
                 </p>
               </div>
               <div className="space-y-6">
@@ -3655,11 +3003,11 @@ function CredentialsSection() {
                     <div>
                       <div className="flex items-center justify-between mb-1.5">
                         <p className="text-sm text-ink-soft font-medium">
-                          {t(l.lang)}
+                          {l.lang}
                         </p>
                         <div className="flex items-center gap-2">
                           <span className="text-[10px] font-mono text-ink-dim">
-                            {t(l.level)}
+                            {l.level}
                           </span>
                           <span
                             className="text-[10px] font-mono font-semibold"
@@ -3714,571 +3062,139 @@ function ProgressBar({
   );
 }
 
-// ─── Contact brief ───────────────────────────────────────────────────────────
-
-const BRIEF_INTENTS = [
-  "Full-time role",
-  "Contract work",
-  "App build",
-  "Code review",
-  "Just saying hi",
-];
-
-const BRIEF_TIMELINES = [
-  "Right now",
-  "This month",
-  "Next quarter",
-  "Just exploring",
-];
-
-type Brief = {
-  intent: string;
-  timeline: string;
-  name: string;
-  email: string;
-  message: string;
-};
-
-const EMPTY_BRIEF: Brief = {
-  intent: BRIEF_INTENTS[0],
-  timeline: BRIEF_TIMELINES[1],
-  name: "",
-  email: "",
-  message: "",
-};
-
-const briefSubject = (b: Brief) =>
-  `${b.intent}${b.name ? ` — ${b.name}` : ""}`;
-
-const briefBody = (b: Brief) =>
-  `Hi Bhone,
-
-${b.message.trim()}
-
-———
-Looking for: ${b.intent}
-Timeline:    ${b.timeline}
-From:        ${b.name || "—"}
-Reply to:    ${b.email}`;
-
-const briefMailto = (b: Brief) =>
-  `mailto:${PROFILE.email}` +
-  `?subject=${encodeURIComponent(briefSubject(b))}` +
-  `&body=${encodeURIComponent(briefBody(b))}`;
-
-// ─── Delivery channels ───────────────────────────────────────────────────────
-
-const CHANNELS = ["Viber", "WhatsApp", "Email"] as const;
-type Channel = (typeof CHANNELS)[number];
-
-const PHONE_DIGITS = PROFILE.viber.replace(/\D/g, "");
-
-/**
- * The three channels differ in what they can carry, and the UI has to be
- * honest about it:
- *   WhatsApp — wa.me takes the full message as a query param. One tap, done.
- *   Viber    — its scheme opens a chat but cannot carry text, so the brief
- *              goes to the clipboard first and the visitor pastes it.
- *   Email    — mailto: carries subject and body.
- */
-function channelHref(ch: Channel, b: Brief) {
-  switch (ch) {
-    case "WhatsApp":
-      return `https://wa.me/${PHONE_DIGITS}?text=${encodeURIComponent(briefBody(b))}`;
-    case "Viber":
-      return `viber://chat?number=${encodeURIComponent(`+${PHONE_DIGITS}`)}`;
-    default:
-      return briefMailto(b);
-  }
-}
-
-/** Whether the channel can carry the message itself. */
-const channelPrefills = (ch: Channel) => ch !== "Viber";
-
-const CHANNEL_HINT: Record<Channel, string> = {
-  Viber:
-    "Opens the Viber chat and copies the brief — paste it in, nothing is sent until you do.",
-  WhatsApp:
-    "Opens WhatsApp with the brief already typed — nothing is sent until you press send.",
-  Email:
-    "Opens your mail app with the brief filled in — nothing is sent until you press send there.",
-};
-
-const CHANNEL_DONE: Record<Channel, string> = {
-  Viber: "Viber should be open",
-  WhatsApp: "WhatsApp should be open",
-  Email: "Your mail app should be open",
-};
-
-/** Single-choice chips. Cheaper to answer than a free-text subject line, and
- *  it means the message arrives already sorted. */
-function ChipGroup({
-  label,
-  options,
-  value,
-  onChange,
-}: {
-  label: string;
-  options: string[];
-  value: string;
-  onChange: (v: string) => void;
-}) {
-  const { t } = useLang();
-  return (
-    <div className="flex flex-col gap-2.5">
-      <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-ink-faint">
-        {label}
-      </span>
-      <div
-        role="radiogroup"
-        aria-label={label}
-        className="flex flex-wrap gap-2"
-      >
-        {options.map((o) => {
-          const on = o === value;
-          return (
-            <motion.button
-              key={o}
-              type="button"
-              role="radio"
-              aria-checked={on}
-              onClick={() => onChange(o)}
-              whileTap={{ scale: 0.96 }}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg border text-xs font-mono transition-colors duration-150"
-              style={{
-                borderColor: on ? "var(--accent-dim)" : "var(--hair)",
-                background: on ? tintBg(A) : "transparent",
-                color: on ? "var(--accent-soft)" : "var(--ink-dim)",
-              }}
-            >
-              <motion.span
-                initial={false}
-                animate={{
-                  width: on ? 12 : 0,
-                  opacity: on ? 1 : 0,
-                }}
-                transition={{ duration: 0.18 }}
-                className="overflow-hidden flex items-center"
-              >
-                <Check size={11} />
-              </motion.span>
-              {t(o)}
-            </motion.button>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
+// ─── Contact ─────────────────────────────────────────────────────────────────
 
 function ContactSection() {
-  const { t } = useLang();
-  const [brief, setBrief] = useState<Brief>(EMPTY_BRIEF);
-  const [channel, setChannel] = useState<Channel>("Viber");
-  const [sent, setSent] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const set = (k: keyof Brief) => (v: string) =>
-    setBrief((s) => ({ ...s, [k]: v }));
-
-  const copyBrief = async () => {
-    try {
-      await navigator.clipboard.writeText(briefBody(brief));
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-      return true;
-    } catch {
-      return false; // clipboard blocked — the handoff panel says so
-    }
-  };
-
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    // Viber's scheme can't carry the text, so put it on the clipboard before
-    // the app steals focus. The fields stay filled either way, so the handoff
-    // panel can offer the link and the copy again.
-    if (!channelPrefills(channel)) await copyBrief();
-    window.location.href = channelHref(channel, brief);
-    setSent(true);
-  };
-
   return (
-    <section id="contact" className="py-24 md:py-32">
+    <section id="contact" className="py-14 md:py-20">
       <HR />
-      <div className="max-w-6xl mx-auto px-5 md:px-10 pt-20 md:pt-28">
+      <div className="max-w-6xl mx-auto px-5 md:px-10 pt-10 md:pt-14">
         <SectionLabel
-          index={t("06 — Contact")}
-          title={t("Get in touch")}
-          sub={t("Open to Flutter roles, collaborations, and interesting projects.")}
+          index={"06 — Contact"}
+          title={"Get in touch"}
+          sub={"Open to Full-Stack & Mobile roles, collaborations, and interesting projects."}
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-          {/* left */}
-          <div className="lg:col-span-2 flex flex-col gap-4">
-            {[
-              {
-                icon: <Mail size={14} />,
-                label: "Email",
-                value: PROFILE.email,
-                href: `mailto:${PROFILE.email}`,
-                color: A,
-              },
-              {
-                icon: <Phone size={14} />,
-                label: "Viber",
-                value: "+95 9 775 386 728",
-                href: `viber://chat?number=${encodeURIComponent(PROFILE.viber)}`,
-                color: "#7360F2",
-              },
-              {
-                icon: <Github size={14} />,
-                label: "GitHub",
-                value: "github.com/556bhonemyathein",
-                href: PROFILE.github,
-                color: A2,
-              },
-              {
-                icon: <GitLabIcon size={14} />,
-                label: "GitLab",
-                value: "gitlab.com/556bhonemyathein",
-                href: PROFILE.gitlab,
-                color: "#FC6D26",
-              },
-              {
-                icon: <Linkedin size={14} />,
-                label: "LinkedIn",
-                value: "linkedin.com/in/556bhonemyathein",
-                href: PROFILE.linkedin,
-                color: "#06B6D4",
-              },
-            ].map((c) => (
-              <FadeUp key={c.label}>
-                <motion.a
-                  whileHover={{ x: 3 }}
-                  href={c.href}
-                  target={
-                    c.href.startsWith("http")
-                      ? "_blank"
-                      : undefined
-                  }
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-4 p-4 rounded-xl border border-hair bg-surface hover:border-hair-2 transition-colors group"
-                >
-                  <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
-                    style={{
-                      background: tintBg(c.color),
-                      border: `1px solid ${tintLine(c.color)}`,
-                    }}
-                  >
-                    <span style={{ color: tintTextSoft(c.color) }}>
-                      {c.icon}
-                    </span>
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-mono tracking-widest uppercase text-ink-faint">
-                      {c.label}
-                    </p>
-                    <p className="text-xs text-ink-mute group-hover:text-ink-mute transition-colors">
-                      {c.value}
-                    </p>
-                  </div>
-                  <ArrowUpRight
-                    size={12}
-                    className="ml-auto text-ink-faint group-hover:text-ink-dim transition-colors"
-                  />
-                </motion.a>
-              </FadeUp>
-            ))}
-
-            {/* Resume download card */}
-            <FadeUp delay={0.15}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {[
+            {
+              icon: <Mail size={14} />,
+              label: "Email",
+              value: PROFILE.email,
+              href: `mailto:${PROFILE.email}`,
+              color: A,
+            },
+            {
+              icon: <Phone size={14} />,
+              label: "Viber",
+              value: "+95 9 775 386 728",
+              href: `viber://chat?number=${encodeURIComponent(PROFILE.viber)}`,
+              color: "#7360F2",
+            },
+            {
+              icon: <Github size={14} />,
+              label: "GitHub",
+              value: "github.com/BMH999",
+              href: PROFILE.github,
+              color: A2,
+            },
+            {
+              icon: <GitLabIcon size={14} />,
+              label: "GitLab",
+              value: "gitlab.com/BMH999",
+              href: PROFILE.gitlab,
+              color: "#FC6D26",
+            },
+          ].map((c) => (
+            <FadeUp key={c.label}>
               <motion.a
-                whileHover={{ x: 3 }}
-                href="/556_resume.pdf"
-                download="BhoneMyatHein_Resume.pdf"
-                className="flex items-center gap-4 p-4 rounded-xl border border-hair bg-surface hover:border-hair-2 transition-colors group"
+                whileHover={{ y: -2 }}
+                href={c.href}
+                target={c.href.startsWith("http") ? "_blank" : undefined}
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 p-4 rounded-xl border border-hair bg-surface hover:border-hair-2 transition-colors group h-full"
               >
                 <div
                   className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
                   style={{
-                    background: tintBg(A),
-                    border: `1px solid ${tintLine(A)}`,
+                    background: tintBg(c.color),
+                    border: `1px solid ${tintLine(c.color)}`,
                   }}
                 >
-                  <Download
-                    size={14}
-                    style={{ color: "var(--accent-soft)" }}
-                  />
+                  <span style={{ color: tintTextSoft(c.color) }}>
+                    {c.icon}
+                  </span>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-[10px] font-mono tracking-widest uppercase text-ink-faint">
-                    {t("Resume")}
+                    {c.label}
                   </p>
-                  <p className="text-xs text-ink-mute group-hover:text-ink-mute transition-colors">
-                    BhoneMyatHein_Resume.pdf
+                  <p className="text-xs text-ink-mute truncate">
+                    {c.value}
                   </p>
                 </div>
                 <ArrowUpRight
                   size={12}
-                  className="ml-auto text-ink-faint group-hover:text-ink-dim transition-colors"
+                  className="ml-auto shrink-0 text-ink-faint group-hover:text-ink-dim transition-colors"
                 />
               </motion.a>
             </FadeUp>
+          ))}
 
-            <FadeUp delay={0.2}>
+          {/* Resume download card */}
+          <FadeUp delay={0.1}>
+            <motion.a
+              whileHover={{ y: -2 }}
+              href="/556_resume.pdf"
+              download="BhoneMyatHein_Resume.pdf"
+              className="flex items-center gap-4 p-4 rounded-xl border border-hair bg-surface hover:border-hair-2 transition-colors group h-full"
+            >
               <div
-                className="p-4 rounded-xl border bg-surface"
+                className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
                 style={{
-                  borderColor: tintLine("#10B981"),
-                  background: tintBg("#10B981"),
-                }}
-              >
-                <p className="text-[10px] font-mono tracking-widest uppercase mb-3 text-[#10B981]/50">
-                  {t("Auth I've built")}
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {[
-                    "Username/Password",
-                    "Google Sign-In",
-                    "Phone OTP",
-                    "Activation Key",
-                    "Firebase Auth",
-                    "Access Token",
-                    "Refresh",
-                    "Revoke",
-                  ].map((a) => (
-                    <Pill key={a} color="#10B981">
-                      {t(a)}
-                    </Pill>
-                  ))}
-                </div>
-              </div>
-            </FadeUp>
-
-            <FadeUp delay={0.25}>
-              <p className="flex items-center gap-1.5 text-[11px] font-mono text-ink-faint px-1">
-                <MapPin size={10} /> {t(PROFILE.location)} ·
-                <LocalTime />
-              </p>
-            </FadeUp>
-          </div>
-
-          {/* right — brief */}
-          <FadeUp className="lg:col-span-3" delay={0.1}>
-            {sent ? (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.4 }}
-                className="h-full min-h-[300px] flex flex-col items-center justify-center rounded-xl border text-center px-8 py-10"
-                style={{
-                  borderColor: tintLine(A),
                   background: tintBg(A),
+                  border: `1px solid ${tintLine(A)}`,
                 }}
               >
-                <motion.div
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 200,
-                    delay: 0.1,
-                  }}
-                  className="w-12 h-12 rounded-full flex items-center justify-center mb-4"
-                  style={{
-                    border: `1px solid ${tintLine(A)}`,
-                    background: tintBg(A),
-                  }}
-                >
-                  {channel === "Email" ? (
-                    <Mail size={20} style={{ color: "var(--accent-soft)" }} />
-                  ) : (
-                    <MessageCircle
-                      size={20}
-                      style={{ color: "var(--accent-soft)" }}
-                    />
-                  )}
-                </motion.div>
-                <p className="text-ink-soft font-semibold mb-1">
-                  {t(CHANNEL_DONE[channel])}
-                </p>
-                <p className="text-xs font-mono text-ink-dim mb-1">
-                  {briefSubject(brief)}
-                </p>
-                <p className="text-sm text-ink-dim mb-7 max-w-xs">
-                  {t(
-                    channelPrefills(channel)
-                      ? "It hasn't reached me yet — press send there to finish."
-                      : copied
-                        ? "Your brief is on the clipboard — paste it into the chat and send."
-                        : "Copy your brief below, then paste it into the chat.",
-                  )}
-                </p>
-
-                <div className="flex flex-wrap items-center justify-center gap-2">
-                  <a
-                    href={channelHref(channel, brief)}
-                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-hair hover:border-hair-2 text-xs font-mono text-ink-dim hover:text-ink-mute transition-colors"
-                  >
-                    {channel === "Email" ? (
-                      <Mail size={12} />
-                    ) : (
-                      <MessageCircle size={12} />
-                    )}{" "}
-                    {t("Open {channel} again", { channel })}
-                  </a>
-                  <button
-                    type="button"
-                    onClick={copyBrief}
-                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-hair hover:border-hair-2 text-xs font-mono text-ink-dim hover:text-ink-mute transition-colors"
-                  >
-                    {copied ? (
-                      <>
-                        <Check size={12} /> {t("Copied")}
-                      </>
-                    ) : (
-                      <>
-                        <Copy size={12} /> {t("Copy the message")}
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setBrief(EMPTY_BRIEF);
-                    setSent(false);
-                  }}
-                  className="mt-6 text-xs font-mono text-ink-faint hover:text-ink-dim underline underline-offset-4 transition-colors"
-                >
-                  {t("Start over")}
-                </button>
-              </motion.div>
-            ) : (
-              <form onSubmit={submit} className="flex flex-col gap-6">
-                <ChipGroup
-                  label={t("What do you need?")}
-                  options={BRIEF_INTENTS}
-                  value={brief.intent}
-                  onChange={set("intent")}
+                <Download
+                  size={14}
+                  style={{ color: "var(--accent-soft)" }}
                 />
-                <ChipGroup
-                  label={t("Timeline")}
-                  options={BRIEF_TIMELINES}
-                  value={brief.timeline}
-                  onChange={set("timeline")}
-                />
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <CField
-                    label={t("Name")}
-                    type="text"
-                    placeholder={t("Your name")}
-                    value={brief.name}
-                    onChange={set("name")}
-                    required
-                  />
-                  <CField
-                    label={t("Email — optional")}
-                    type="email"
-                    placeholder="you@company.com"
-                    value={brief.email}
-                    onChange={set("email")}
-                  />
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-[10px] font-mono tracking-[0.2em] uppercase text-ink-faint">
-                    {t("A few lines")}
-                  </label>
-                  <textarea
-                    rows={4}
-                    placeholder={t("What are you building, and what do you need from me?")}
-                    value={brief.message}
-                    onChange={(e) => set("message")(e.target.value)}
-                    required
-                    className="rounded-xl bg-surface border border-hair text-ink-strong text-sm px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20 focus:border-[var(--accent)] placeholder:text-ink-faint resize-none transition-all duration-200"
-                  />
-                </div>
-
-                <ChipGroup
-                  label={t("Send it via")}
-                  options={[...CHANNELS]}
-                  value={channel}
-                  onChange={(v) => setChannel(v as Channel)}
-                />
-
-                <div className="flex flex-col gap-2">
-                  <motion.button
-                    whileHover={{ scale: 1.01 }}
-                    whileTap={{ scale: 0.98 }}
-                    type="submit"
-                    className="h-12 flex items-center justify-center gap-2 rounded-xl text-sm font-semibold text-white transition-all shadow-sm"
-                    style={{ background: A }}
-                  >
-                    {channel === "Email"
-                      ? t("Compose email")
-                      : t("Send on {channel}", { channel })}{" "}
-                    <ArrowUpRight size={14} />
-                  </motion.button>
-                  <p className="text-[10px] font-mono text-ink-faint text-center leading-relaxed">
-                    {t(CHANNEL_HINT[channel])}
-                  </p>
-                </div>
-              </form>
-            )}
+              </div>
+              <div className="min-w-0">
+                <p className="text-[10px] font-mono tracking-widest uppercase text-ink-faint">
+                  Resume
+                </p>
+                <p className="text-xs text-ink-mute truncate">
+                  BhoneMyatHein_Resume.pdf
+                </p>
+              </div>
+              <ArrowUpRight
+                size={12}
+                className="ml-auto shrink-0 text-ink-faint group-hover:text-ink-dim transition-colors"
+              />
+            </motion.a>
           </FadeUp>
         </div>
+
+        <FadeUp delay={0.15}>
+          <p className="mt-6 flex items-center gap-1.5 text-[11px] font-mono text-ink-faint px-1">
+            <MapPin size={10} /> {PROFILE.location} ·
+            <LocalTime />
+          </p>
+        </FadeUp>
       </div>
     </section>
-  );
-}
-
-function CField({
-  label,
-  type,
-  placeholder,
-  value,
-  onChange,
-  required,
-}: {
-  label: string;
-  type: string;
-  placeholder: string;
-  value: string;
-  onChange: (v: string) => void;
-  required?: boolean;
-}) {
-  return (
-    <div className="flex flex-col gap-1.5">
-      <label className="text-[10px] font-mono tracking-[0.2em] uppercase text-ink-faint">
-        {label}
-      </label>
-      <input
-        type={type}
-        placeholder={placeholder}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        required={required}
-        className="h-11 rounded-xl bg-surface border border-hair text-ink-strong text-sm px-4 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20 focus:border-[var(--accent)] placeholder:text-ink-faint transition-all duration-200"
-      />
-    </div>
   );
 }
 
 // ─── Root ─────────────────────────────────────────────────────────────────────
 
 export default function App() {
-  return (
-    <LangProvider>
-      <Shell />
-    </LangProvider>
-  );
+  return <Shell />;
 }
 
 function Shell() {
-  const { t } = useLang();
   return (
     <div
       className="min-h-screen antialiased"
@@ -4311,14 +3227,14 @@ function Shell() {
               <Smartphone size={10} style={{ color: A }} />
             </div>
             <p className="text-[11px] font-mono text-ink-faint">
-              {PROFILE.name} · {t("Flutter Specialist")}
+              {PROFILE.name} · {PROFILE.role}
             </p>
           </div>
           <p
             className="text-[11px] font-mono"
             style={{ color: "var(--hair-2)" }}
           >
-            {t("Yangon, Myanmar")} · {new Date().getFullYear()}
+            {PROFILE.location} · {new Date().getFullYear()}
           </p>
         </div>
       </footer>
