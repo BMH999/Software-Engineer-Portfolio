@@ -162,8 +162,10 @@ p_edu.drawOn(c, lx, ly - h_edu + 8)
 ly -= h_edu + 8
 
 c.setFillColor(TEXT_DARK)
-c.setFont("Segoe-Bold", 9.0)
-c.drawString(lx, ly, "Dec 2022 – Jan 2026  (Graduated)")
+c.setFont("Segoe-Bold", 8.8)
+c.drawString(lx, ly, "Study: Dec 2022 – April 2025")
+ly -= 13
+c.drawString(lx, ly, "Graduated: Jan 2026")
 ly -= 16
 
 c.setFillColor(TEXT_BODY)

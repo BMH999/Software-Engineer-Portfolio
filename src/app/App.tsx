@@ -619,7 +619,7 @@ const EDUCATION = [
   {
     degree: "B.C.Sc — Bachelor of Computer Science",
     school: "University of Computer Studies (Meiktila)",
-    period: "Dec 2022 – Jan 2026",
+    period: "Dec 2022 – April 2025",
     graduated: "Jan 2026",
     focus: "Completed 2.5 years of study alongside online classes & freelance development",
     thesis: "Airline Ticket Reservation System (Flutter + Laravel)",
