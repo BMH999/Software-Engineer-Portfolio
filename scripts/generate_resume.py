@@ -163,7 +163,7 @@ ly -= h_edu + 8
 
 c.setFillColor(TEXT_DARK)
 c.setFont("Segoe-Bold", 9.0)
-c.drawString(lx, ly, "Graduated Jan 2026")
+c.drawString(lx, ly, "Dec 2022 – Jan 2026  (Graduated)")
 ly -= 16
 
 c.setFillColor(TEXT_BODY)
@@ -219,17 +219,17 @@ bullet_style = ParagraphStyle(
     "ExpBullet",
     parent=styles["Normal"],
     fontName="Segoe",
-    fontSize=9.3,
-    leading=13.5,
+    fontSize=8.9,
+    leading=12.4,
     leftIndent=12,
     firstLineIndent=-10,
-    spaceAfter=4,
+    spaceAfter=3,
     textColor=TEXT_BODY,
 )
 
 experiences = [
     (
-        "SOFTWARE & MOBILE DEVELOPER  |  MARCH 2026 – PRESENT",
+        "SENIOR DEVELOPER  |  MAY 2025 – PRESENT",
         "FutureHub Myanmar",
         [
             "Built ZayMate POS (offline Flutter POS & inventory app with SQLite & Excel export).",
@@ -239,40 +239,48 @@ experiences = [
     ),
     (
         "FOUNDER & FULL-STACK DEVELOPER  |  OCT 2026 – PRESENT",
-        "Blessing Dot (BDE Platform)",
+        "Blessing Dot Else (BDE Platform)",
         [
             "Built 24/7 digital top-up platform on Web (Vercel + Neon) & Android (APKPure).",
             "Engineered automated payment slip verification and duplicate transaction locking.",
         ],
     ),
     (
-        "MOBILE DEVELOPER  |  OCT 2025 – FEB 2026",
+        "FREELANCE DEVELOPER  |  DEC 2022 – APR 2025",
+        "Freelance & Online Study (UCS Meiktila)",
+        [
+            "Completed 2.5 years of B.C.Sc degree coursework alongside specialized online engineering classes.",
+            "Delivered freelance Flutter mobile and web applications with REST APIs and offline databases.",
+        ],
+    ),
+    (
+        "JUNIOR DEVELOPER  |  JUL 2022 – NOV 2022",
         "Efficient Soft",
         [
             "Maintained and resolved production issues for Quick Food (Customer & Rider apps), a live nationwide food delivery platform in Myanmar.",
-            "Built the end-to-end Telehealth app featuring dual Patient & Doctor roles, live video consultations, appointment booking, scheduling, ratings/reviews, and full REST API & auth integration.",
+            "Built the end-to-end Telehealth app featuring dual Patient & Doctor roles, live video consultations, booking, scheduling, and REST API auth.",
         ],
     ),
 ]
 
 for role_line, org, bullets in experiences:
     c.setFillColor(TEXT_DARK)
-    c.setFont("Segoe-Bold", 9.5)
+    c.setFont("Segoe-Bold", 9.2)
     c.drawString(rx, ry, role_line)
-    ry -= 14
+    ry -= 12.5
 
     c.setFillColor(TEXT_DARK)
-    c.setFont("Segoe-Bold", 9.5)
+    c.setFont("Segoe-Bold", 9.2)
     c.drawString(rx, ry, org)
-    ry -= 10
+    ry -= 8.5
 
     for b in bullets:
         p = Paragraph(f"•&nbsp;&nbsp;{b}", bullet_style)
         _, h_b = p.wrap(rw, 120)
         p.drawOn(c, rx, ry - h_b)
-        ry -= h_b + 3
+        ry -= h_b + 2.5
 
-    ry -= 14
+    ry -= 10
 
 c.save()
 print(f"Generated {OUTPUT_PDF} successfully! Final ry = {ry:.1f}, ly = {ly:.1f}")

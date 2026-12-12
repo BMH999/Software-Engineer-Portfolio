@@ -202,8 +202,8 @@ const EXPERIENCE = [
   },
   {
     company: "FutureHub Myanmar",
-    role: "Software & Mobile Developer",
-    period: "March 2026 – Present",
+    role: "Senior Developer",
+    period: "May 2025 – Present",
     type: "Full-time",
     accent: "#3B82F6",
     description:
@@ -230,13 +230,36 @@ const EXPERIENCE = [
     ],
   },
   {
+    company: "Freelance & Technical Study",
+    role: "Freelance Developer · B.C.Sc Student",
+    period: "Dec 2022 – Apr 2025",
+    type: "Freelance",
+    accent: "#F59E0B",
+    description:
+      "Enrolled at University of Computer Studies (Meiktila) in Dec 2022 and spent two and a half years pairing degree study and online engineering classes with freelance client delivery.",
+    highlights: [
+      {
+        app: "Freelance Web & Mobile Projects",
+        detail:
+          "Delivered custom freelance Flutter mobile applications and web solutions for clients while completing university coursework.",
+        tags: ["Flutter", "Laravel", "REST API", "Freelance"],
+      },
+      {
+        app: "Online Engineering Study",
+        detail:
+          "Completed specialized online classes in mobile app architecture, relational databases, and full-stack software engineering.",
+        tags: ["Online Classes", "Clean Architecture", "PostgreSQL", "Self-Directed"],
+      },
+    ],
+  },
+  {
     company: "Efficient Soft",
-    role: "Mobile Developer",
-    period: "Oct 2025 – Feb 2026",
+    role: "Junior Developer",
+    period: "Jul 2022 – Nov 2022",
     type: "Full-time",
     accent: "#10B981",
     description:
-      "Delivered production mobile apps across food delivery and healthcare domains — resolving live nationwide issues and building end-to-end dual-role applications.",
+      "Started my software engineering career delivering production mobile apps across food delivery and healthcare domains — resolving live nationwide issues and building dual-role applications.",
     highlights: [
       {
         app: "Quick Food (Customer & Rider Apps)",
@@ -347,7 +370,7 @@ const PROJECTS: Project[] = [
       "REST API",
       "Authentication",
     ],
-    year: "2025 – 2026",
+    year: "2022",
     status: "Completed",
   },
   {
@@ -596,7 +619,9 @@ const EDUCATION = [
   {
     degree: "B.C.Sc — Bachelor of Computer Science",
     school: "University of Computer Studies (Meiktila)",
+    period: "Dec 2022 – Jan 2026",
     graduated: "Jan 2026",
+    focus: "Completed 2.5 years of study alongside online classes & freelance development",
     thesis: "Airline Ticket Reservation System (Flutter + Laravel)",
   },
 ];
@@ -1248,12 +1273,12 @@ function HeroSection() {
                 className="w-full max-w-md grid grid-cols-3 divide-x divide-hair rounded-2xl border border-hair bg-surface py-2.5 px-2 mb-6"
               >
                 <StatCounter
-                  target={2024}
+                  target={2022}
                   suffix=""
                   label="started"
                 />
                 <StatCounter
-                  target={3}
+                  target={4}
                   suffix=""
                   label="roles & ventures"
                 />
@@ -2931,6 +2956,10 @@ function CredentialsSection() {
                   <div className="space-y-2">
                     {[
                       {
+                        label: "Study Period",
+                        value: e.period && e.period,
+                      },
+                      {
                         label: "Graduated",
                         value: e.graduated && e.graduated,
                       },
@@ -2953,6 +2982,11 @@ function CredentialsSection() {
                         </div>
                       ))}
                   </div>
+                  {e.focus && (
+                    <p className="mt-3 text-xs text-ink-dim leading-relaxed">
+                      {e.focus}
+                    </p>
+                  )}
                   {e.thesis && (
                     <div className="mt-5 pt-4 border-t border-hair">
                       <p className="text-[10px] font-mono text-ink-faint uppercase tracking-wider mb-1">
