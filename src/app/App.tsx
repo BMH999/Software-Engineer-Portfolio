@@ -297,7 +297,6 @@ const EXPERIENCE = [
 ];
 
 type Project = {
-  featured: boolean;
   tag: string;
   accent: string;
   title: string;
@@ -322,7 +321,6 @@ type Project = {
 
 const PROJECTS: Project[] = [
   {
-    featured: true,
     tag: "Next.js · Flutter · Full-Stack",
     accent: "#1E74FF",
     title: "Blessing Dot Else — Digital Top-Up Platform",
@@ -353,7 +351,6 @@ const PROJECTS: Project[] = [
     icon: "/projects/blessing_dot/icon.svg",
   },
   {
-    featured: true,
     tag: "Flutter · Offline-First · POS",
     accent: "#06B6D4",
     title: "ZayMate — Offline POS & Inventory",
@@ -381,7 +378,6 @@ const PROJECTS: Project[] = [
     launcherScale: 1.85,
   },
   {
-    featured: true,
     tag: "Flutter · Offline-First · Store Release",
     accent: "#3B82F6",
     title: "PocketPilot — Finance Tracker",
@@ -418,7 +414,6 @@ const PROJECTS: Project[] = [
     ],
   },
   {
-    featured: true,
     tag: "Flutter · Full-Stack · Laravel",
     accent: "#2563EB",
     title: "Airline Ticket System",
@@ -456,7 +451,6 @@ const PROJECTS: Project[] = [
     ],
   },
   {
-    featured: true,
     tag: "Flutter · Game Engine · Store Release",
     accent: "#4F46E5",
     title: "Quick Puz — 6-in-1 Puzzle Games",
@@ -498,7 +492,6 @@ const PROJECTS: Project[] = [
     ],
   },
   {
-    featured: false,
     tag: "Flutter · IoT & AI",
     accent: "#10B981",
     title: "Plant Monitoring — Rice Paddy Monitor",
@@ -1952,9 +1945,6 @@ function ProjectsSection() {
         ),
       );
 
-  const featured = shown.filter((p) => p.featured);
-  const others = shown.filter((p) => !p.featured);
-
   return (
     <section id="projects" className="py-14 md:py-20">
       <HR />
@@ -1990,31 +1980,23 @@ function ProjectsSection() {
           </div>
         </FadeUp>
 
-        <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4"
-        >
+        <div className="relative grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
           <AnimatePresence mode="popLayout">
-            {featured.map((p) => (
-              <CardShell key={p.title}>
-                <ProjectCardLarge project={p} onOpen={() => setOpen(p)} />
-              </CardShell>
+            {shown.map((p) => (
+              <motion.div
+                key={p.title}
+                layout
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="min-w-0 grid row-span-4 grid-rows-subgrid"
+              >
+                <ProjectCard project={p} onOpen={() => setOpen(p)} />
+              </motion.div>
             ))}
           </AnimatePresence>
-        </motion.div>
-
-        <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6"
-        >
-          <AnimatePresence mode="popLayout">
-            {others.map((p) => (
-              <CardShell key={p.title}>
-                <ProjectCardSmall project={p} onOpen={() => setOpen(p)} />
-              </CardShell>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        </div>
 
         <FadeUp>
           <div className="flex items-center justify-between p-4 rounded-xl border border-dashed border-hair">
@@ -2053,23 +2035,6 @@ function ProjectsSection() {
         )}
       </AnimatePresence>
     </section>
-  );
-}
-
-/** One card's entry/exit wrapper — `layout` keeps the re-flow continuous. */
-function CardShell({ children }: { children: React.ReactNode }) {
-  return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.96 }}
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-      className="h-full"
-    >
-      {children}
-    </motion.div>
   );
 }
 
@@ -2292,7 +2257,7 @@ function CardActions({
   );
 }
 
-/** Keyboard affordance shared by both clickable cards. */
+/** Keyboard affordance for clickable project cards. */
 const openOnKey =
   (onOpen: () => void) => (e: React.KeyboardEvent) => {
     if (e.key === "Enter" || e.key === " ") {
@@ -2301,7 +2266,7 @@ const openOnKey =
     }
   };
 
-function ProjectCardLarge({ project, onOpen }: CardProps) {
+function ProjectCard({ project, onOpen }: CardProps) {
   return (
     <motion.div
       whileHover={{ y: -4 }}
@@ -2309,146 +2274,94 @@ function ProjectCardLarge({ project, onOpen }: CardProps) {
       tabIndex={0}
       onClick={onOpen}
       onKeyDown={openOnKey(onOpen)}
-      className="rounded-xl border border-hair bg-surface overflow-hidden h-full transition-colors duration-200 hover:border-hair-2 cursor-pointer"
+      className="relative grid row-span-4 grid-rows-subgrid min-w-0 p-4 sm:p-6 rounded-xl border border-hair bg-surface overflow-hidden transition-colors duration-200 hover:border-hair-2 cursor-pointer"
     >
       <div
-        className="h-[3px]"
+        className="absolute inset-x-0 top-0 h-[3px]"
         style={{
           background: `linear-gradient(90deg, ${project.accent}, transparent)`,
         }}
       />
-      <div className="p-6 flex flex-col h-full">
-        <div className="flex items-start justify-between mb-4">
-          <div className="flex items-start gap-4">
-            <ProjectIcon project={project} size={56} />
-            <div>
-              <div className="flex items-center gap-2 mb-2 flex-wrap">
-                <p
-                  className="text-[10px] font-mono"
-                  style={{ color: tintText(project.accent) }}
-                >
-                  {project.tag}
-                </p>
-                {project.apkPure && (
-                  <span
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-mono border"
-                    style={{
-                      borderColor: "rgba(16, 185, 129, 0.4)",
-                      background: "rgba(16, 185, 129, 0.12)",
-                      color: "#10B981",
-                    }}
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    {"Live on APKPure"}
-                  </span>
-                )}
-                {project.googlePlay && (
-                  <span
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-mono border"
-                    style={{
-                      borderColor: "rgba(124, 58, 237, 0.4)",
-                      background: "rgba(124, 58, 237, 0.12)",
-                      color: "#A78BFA",
-                    }}
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse" />
-                    Google Play
-                  </span>
-                )}
-              </div>
-              <h3
-                className="font-bold text-ink"
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontSize: "1.35rem",
-                }}
+      <div className="relative flex items-start justify-between gap-2">
+        <div className="flex flex-col lg:flex-row items-start gap-3 min-w-0">
+          <ProjectIcon project={project} size={56} />
+          <div className="min-w-0 [overflow-wrap:anywhere]">
+            <div className="flex items-center gap-2 mb-2 flex-wrap">
+              <p
+                className="text-[10px] font-mono"
+                style={{ color: tintText(project.accent) }}
               >
-                {project.title}
-              </h3>
+                {project.tag}
+              </p>
+              {project.apkPure && (
+                <span
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-mono border"
+                  style={{
+                    borderColor: "rgba(16, 185, 129, 0.4)",
+                    background: "rgba(16, 185, 129, 0.12)",
+                    color: "#10B981",
+                  }}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  {"Live on APKPure"}
+                </span>
+              )}
+              {project.googlePlay && (
+                <span
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-mono border"
+                  style={{
+                    borderColor: "rgba(124, 58, 237, 0.4)",
+                    background: "rgba(124, 58, 237, 0.12)",
+                    color: "#A78BFA",
+                  }}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse" />
+                  Google Play
+                </span>
+              )}
             </div>
-          </div>
-          <CardActions project={project} onOpen={onOpen} size={14} />
-        </div>
-        <p className="text-xs text-ink-dim leading-relaxed mb-5">
-          {project.description}
-        </p>
-        <div className="grid grid-cols-2 gap-1.5 mb-5">
-          {project.highlights.map((h) => (
-            <div
-              key={h}
-              className="flex items-center gap-1.5 text-[11px] text-ink-dim font-mono"
-            >
-              <span
-                className="w-1 h-1 rounded-full shrink-0"
-                style={{ background: tintFill(project.accent) }}
-              />{" "}
-              {h}
-            </div>
-          ))}
-        </div>
-        <div className="flex items-center justify-between pt-4 border-t border-hair mt-auto">
-          <div className="flex flex-wrap gap-1.5">
-            {project.tech.map((t) => (
-              <Pill key={t} color={project.accent}>
-                {t}
-              </Pill>
-            ))}
-          </div>
-          <span className="text-[10px] font-mono text-ink-faint">
-            {project.year}
-          </span>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
-function ProjectCardSmall({ project, onOpen }: CardProps) {
-  return (
-    <motion.div
-      whileHover={{ y: -3 }}
-      role="button"
-      tabIndex={0}
-      onClick={onOpen}
-      onKeyDown={openOnKey(onOpen)}
-      className="rounded-xl border border-hair bg-surface p-5 hover:border-hair-2 transition-colors duration-200 cursor-pointer"
-    >
-      <div className="flex items-start justify-between mb-3">
-        <div className="flex items-start gap-3">
-          <ProjectIcon project={project} size={44} />
-          <div>
-            <p
-              className="text-[10px] font-mono mb-1.5"
-              style={{ color: tintTextSoft(project.accent) }}
-            >
-              {project.tag}
-            </p>
             <h3
-              className="font-bold text-ink-soft"
+              className="font-bold text-ink"
               style={{
                 fontFamily: "var(--font-display)",
-                fontSize: "1.2rem",
+                fontSize: "1.35rem",
               }}
             >
               {project.title}
             </h3>
           </div>
         </div>
-        <CardActions project={project} onOpen={onOpen} size={13} />
+        <div className="absolute top-0 right-0 lg:static">
+          <CardActions project={project} onOpen={onOpen} size={14} />
+        </div>
       </div>
-      <p className="text-xs text-ink-dim leading-relaxed mb-4">
+      <p className="text-xs text-ink-dim leading-relaxed">
         {project.description}
       </p>
-      <div className="flex items-center justify-between">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 content-start gap-2 [overflow-wrap:anywhere]">
+        {project.highlights.map((h) => (
+          <div
+            key={h}
+            className="flex items-center gap-1.5 text-[11px] text-ink-dim font-mono"
+          >
+            <span
+              className="w-1 h-1 rounded-full shrink-0"
+              style={{ background: tintFill(project.accent) }}
+            />{" "}
+            {h}
+          </div>
+        ))}
+      </div>
+      <div className="flex items-start justify-between gap-2 pt-4 border-t border-hair">
         <div className="flex flex-wrap gap-1.5">
-          {project.tech.slice(0, 3).map((t) => (
+          {project.tech.map((t) => (
             <Pill key={t} color={project.accent}>
               {t}
             </Pill>
           ))}
         </div>
-        <span className="text-[10px] font-mono text-ink-faint">
-          {project.status}
+        <span className="shrink-0 text-[10px] font-mono text-ink-faint">
+          {project.year}
         </span>
       </div>
     </motion.div>
