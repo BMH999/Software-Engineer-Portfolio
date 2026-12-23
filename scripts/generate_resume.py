@@ -19,7 +19,9 @@ addMapping("Segoe", 1, 0, "Segoe-Bold")
 addMapping("Segoe", 0, 1, "Segoe-Italic")
 addMapping("Segoe", 1, 1, "Segoe-Bold")
 
-OUTPUT_PDF = "public/556_resume.pdf"
+# Keep generated drafts separate from the supplied portfolio PDF.
+os.makedirs("build", exist_ok=True)
+OUTPUT_PDF = "build/resume-draft.pdf"
 PAGE_WIDTH, PAGE_HEIGHT = A4  # 595.28 x 841.89
 
 # Palette matching the clean light resume
@@ -57,7 +59,7 @@ c.setFillColor(HEADER_BG)
 c.rect(0, PAGE_HEIGHT - HEADER_H, PAGE_WIDTH, HEADER_H, fill=True, stroke=False)
 
 # ── Header: Circular Photo + Name / Title ─────────────────────────────────────
-photo_path = "public/resume_profile_square.jpg"
+photo_path = "public/profile.jpg"
 cx, cy, radius = 112.0, PAGE_HEIGHT - HEADER_H / 2, 52.0
 if os.path.exists(photo_path):
     c.saveState()
