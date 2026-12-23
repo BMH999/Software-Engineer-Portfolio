@@ -130,6 +130,8 @@ ly = section_heading(lx, ly, "SKILLS")
 skills = [
     "Flutter & Dart",
     "React Native",
+    "Kotlin (Android)",
+    "Swift (iOS)",
     "Next.js & TypeScript",
     "PHP Laravel",
     "PostgreSQL & MySQL",
@@ -203,10 +205,11 @@ profile_style = ParagraphStyle(
     alignment=TA_LEFT,
 )
 p_prof = Paragraph(
-    "Senior software engineer with a B.C.Sc. degree specializing in web and "
-    "mobile development with Flutter, React Native, Next.js, Laravel, and "
-    "PostgreSQL. Founded Blessing Dot Else and published three Android "
-    "apps on APKPure, including Pocket Pilot and Quick Puz.",
+    "Senior software engineer with a B.C.Sc. and experience building web and "
+    "mobile apps. I use Flutter and React Native for cross-platform apps, "
+    "Kotlin for Android, and Swift for iOS. I write code independently and "
+    "with AI assistance. I founded Blessing Dot Else and published three "
+    "Android apps on APKPure.",
     profile_style,
 )
 _, h_prof = p_prof.wrap(rw, 160)

@@ -109,6 +109,8 @@ const SKILLS: {
       items: [
         { name: "Flutter & Dart", note: "Primary stack" },
         { name: "React Native", note: "Cross-platform" },
+        { name: "Kotlin", note: "Native Android" },
+        { name: "Swift", note: "Native iOS" },
         { name: "Riverpod, BLoC, Provider & GetX", note: "State management" },
         { name: "SQLite, Isar & Hive", note: "Offline-first" },
         { name: "APKPure Partner Releases", note: "Keystore & R8" },
@@ -550,39 +552,6 @@ const PROJECTS: Project[] = [
     images: [
       "/projects/plant_monitoring/hardware-prototype-1.png",
       "/projects/plant_monitoring/hardware-prototype-2.png",
-    ],
-  },
-  {
-    featured: false,
-    tag: "Flutter · Firebase · Web & Mobile",
-    accent: "#8B5CF6",
-    title: "Guitar Chords — Library & Admin",
-    description:
-      "Cross-platform guitar chord library and lyrics viewer with real-time Firebase backend. Features role-based access control (Admin CMS for publishing songs, artists, chord sheets & lyrics vs. User explorer), Google Sign-In & Firebase Auth, offline favorites via SharedPreferences, Android 12+ Splash Screen API, animated in-app splash, adaptive launcher icons, and live PWA deployment on Firebase Hosting.",
-    highlights: [
-      "Role-based auth (Admin CMS vs User)",
-      "Real-time Firestore song & artist catalog",
-      "Android 12+ Splash API & in-app splash",
-      "Adaptive launcher icons (cross-platform)",
-      "Offline favorites & dark / light theming",
-      "Live web PWA on Firebase Hosting",
-    ],
-    tech: [
-      "Flutter",
-      "Firebase Auth",
-      "Firestore",
-      "Provider",
-      "Web / PWA",
-      "Firebase Hosting",
-    ],
-    year: "2026",
-    status: "Live Web & Mobile",
-    repo: "https://github.com/556bhonemyathein/guitercord",
-    live: "https://cord-library.web.app",
-    icon: "/projects/guitercord/icon.png",
-    images: [
-      "/projects/guitercord/splash-preview.png",
-      "/projects/guitercord/splash-dark-preview.png",
     ],
   },
   {
@@ -1515,6 +1484,7 @@ function PublishedShowcase() {
   const published = PROJECTS.filter(
     (p) => p.apkPure || p.live || p.status.toLowerCase().includes("live"),
   );
+  const webCount = published.filter((p) => p.live || p.status.includes("Live Web")).length;
 
   return (
     <div
@@ -1615,7 +1585,7 @@ function PublishedShowcase() {
       </div>
 
       <div className="px-5 pb-4 pt-1 flex items-center justify-between text-[10px] font-mono text-ink-faint">
-        <span>{published.filter((p) => p.apkPure).length} APKPure releases · {published.filter((p) => p.live || p.status.includes("Live Web")).length} web platforms</span>
+        <span>{published.filter((p) => p.apkPure).length} APKPure releases · {webCount} web platform{webCount === 1 ? "" : "s"}</span>
         <span>{published.length} shipped</span>
       </div>
     </div>
@@ -1656,7 +1626,7 @@ function AboutSection() {
                   </span>
                 </div>
                 <p className="text-sm sm:text-[15px] text-ink-soft leading-relaxed">
-                  I&apos;m a <span className="font-semibold text-ink-strong">{PROFILE.role}</span> specializing in full-stack web and mobile development. I work with Flutter, React Native, Next.js, Laravel, and PostgreSQL.
+                  I&apos;m a <span className="font-semibold text-ink-strong">{PROFILE.role}</span> specializing in full-stack web and mobile development. I build cross-platform apps with Flutter and React Native, native Android apps with Kotlin, and native iOS apps with Swift. My web stack includes Next.js, Laravel, and PostgreSQL.
                 </p>
                 <p className="text-sm text-ink-mute leading-relaxed">
                   I build offline point-of-sale systems, enterprise Android apps, and social media tools at{" "}
@@ -1703,7 +1673,7 @@ function AboutSection() {
                     className="text-[10px] font-mono tracking-widest uppercase mb-0.5"
                     style={{ color: "var(--accent-dim)" }}
                   >
-                    AI-Assisted Workflow
+                    How I write code
                   </p>
                   <p className="text-xs text-ink-dim">
                     Accelerates iteration — every line reviewed &amp; verified before shipping.
@@ -1989,7 +1959,7 @@ function SkillCard({
 const PROJECT_FILTERS: { label: string; tech: string[] }[] = [
   { label: "Published & Live", tech: ["APKPure", "Firebase Hosting", "Web / PWA", "Vercel"] },
   { label: "Full-Stack Web", tech: ["Next.js", "TypeScript", "Laravel", "PHP / MySQL", "PostgreSQL", "Prisma ORM", "Web / PWA"] },
-  { label: "Mobile & Flutter", tech: ["Flutter", "Dart", "React Native"] },
+  { label: "Mobile Apps", tech: ["Flutter", "Dart", "React Native"] },
   { label: "Offline-first", tech: ["Isar", "Sqflite", "Offline-First"] },
   { label: "IoT & AI", tech: ["ESP32 / IoT", "Gemini AI", "Blynk API"] },
   { label: "Games & Logic", tech: ["OOP Game Engine", "Custom Animations"] },
