@@ -27,7 +27,7 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
-  Globe,
+  Play,
   Cpu,
   CheckCircle2,
 } from "lucide-react";
@@ -57,7 +57,7 @@ const tintTextSoft = (c: string) =>
 
 const PROFILE = {
   name: "Bhone Myat Hein",
-  role: "Senior Software Engineer",
+  role: "Senior Mobile Developer",
   tagline:
     "I founded Blessing Dot Else, a digital top-up platform for web and Android. I designed the database, automated payment checks, and published the Android app on APKPure.",
   location: "Mayangone, Yangon, Myanmar",
@@ -71,14 +71,14 @@ const PROFILE = {
 const ABOUT_PILLARS = [
   {
     eyebrow: "Product & Store",
-    title: "Web & APKPure",
-    detail: "I published Blessing Dot Else, Pocket Pilot, and Quick Puz on APKPure.",
+    title: "Google Play & APKPure",
+    detail: "I developed ZayMate for Future Hub Myanmar and published three apps on APKPure.",
     accent: A,
   },
   {
     eyebrow: "Offline & POS",
     title: "SQLite · Isar · Excel",
-    detail: "Zero-latency offline POS & inventory systems like ZayMate POS.",
+    detail: "ZayMate lets shops process sales and track stock offline.",
     accent: "#0284C7",
   },
   {
@@ -203,7 +203,7 @@ const EXPERIENCE = [
     ],
   },
   {
-    company: "FutureHub Myanmar",
+    company: "Future Hub Myanmar",
     role: "Senior Developer",
     period: "May 2025 – Present",
     type: "Full-time",
@@ -214,8 +214,8 @@ const EXPERIENCE = [
       {
         app: "ZayMate POS",
         detail:
-          "Built an offline-first Flutter POS & inventory management application backed by SQLite with full Excel report export.",
-        tags: ["Flutter", "Dart", "SQLite", "Excel Export", "Offline-First"],
+          "I developed ZayMate in Flutter with SQLite storage and Excel reports. Future Hub Myanmar published it on Google Play.",
+        tags: ["Flutter", "Dart", "SQLite", "Excel Export", "Offline-First", "Google Play"],
       },
       {
         app: "Enterprise & Delivery Android APKs",
@@ -293,7 +293,8 @@ type Project = {
   apkPure?: string;
   packageName?: string;
   releaseMeta?: string;
-  live?: string;
+  googlePlay?: string;
+  publisher?: string;
   /** App icon under /public/projects/<slug>/ — falls back to an accent tile. */
   icon?: string;
   /** Screenshots under /public/projects/<slug>/ shown in the details gallery. */
@@ -336,9 +337,9 @@ const PROJECTS: Project[] = [
     featured: true,
     tag: "Flutter · Offline-First · POS",
     accent: "#06B6D4",
-    title: "ZayMate POS — Offline POS & Inventory",
+    title: "ZayMate — Offline POS & Inventory",
     description:
-      "Offline-first Flutter Point of Sale and inventory management application built at FutureHub Myanmar. Enables retail checkout, inventory tracking, and reporting completely offline with SQLite persistence and formatted Excel export.",
+      "I developed ZayMate, a Flutter point-of-sale app published by Future Hub Myanmar on Google Play. Shops can process sales, track inventory, and export Excel reports without an internet connection.",
     highlights: [
       "100% offline-first Flutter POS & inventory workflow",
       "Relational SQLite local database persistence",
@@ -351,32 +352,12 @@ const PROJECTS: Project[] = [
       "Sqflite",
       "Offline-First",
       "Excel Export",
+      "Google Play",
     ],
     year: "2026",
-    status: "Production",
-  },
-  {
-    featured: true,
-    tag: "Flutter · Healthcare · Video Call",
-    accent: "#10B981",
-    title: "Telehealth — Patient & Doctor Platform",
-    description:
-      "End-to-end Telehealth mobile application built at Efficient Soft featuring dual Patient and Doctor role workflows, live video consultations, appointment booking, schedule management, ratings & reviews, and full REST API & auth integration.",
-    highlights: [
-      "Dual Patient & Doctor role-based experiences",
-      "Live real-time video consultations",
-      "Appointment booking & doctor availability scheduling",
-      "Verified ratings, reviews & full REST API + auth",
-    ],
-    tech: [
-      "Flutter",
-      "Dart",
-      "Live Video",
-      "REST API",
-      "Authentication",
-    ],
-    year: "2022",
-    status: "Completed",
+    status: "Published on Google Play",
+    googlePlay: "https://play.google.com/store/apps/details?id=com.futurehubmyanmar.zaymate",
+    publisher: "Future Hub Myanmar",
   },
   {
     featured: true,
@@ -501,7 +482,7 @@ const PROJECTS: Project[] = [
     accent: "#EC4899",
     title: "Social Media Automation — Web, Backend & Mobile",
     description:
-      "End-to-end full-stack and cross-platform social media automation suite built at FutureHub Myanmar. Combines a Next.js full-stack platform (frontend admin, backend APIs, PostgreSQL database, AWS media storage) with a companion React Native mobile app to schedule and auto-upload videos and images to Facebook and TikTok.",
+      "End-to-end full-stack and cross-platform social media automation suite built at Future Hub Myanmar. Combines a Next.js full-stack platform (frontend admin, backend APIs, PostgreSQL database, AWS media storage) with a companion React Native mobile app to schedule and auto-upload videos and images to Facebook and TikTok.",
     highlights: [
       "Next.js full-stack web dashboard, backend APIs & scheduling engine",
       "Companion React Native mobile app for cross-platform management",
@@ -554,40 +535,6 @@ const PROJECTS: Project[] = [
       "/projects/plant_monitoring/hardware-prototype-2.png",
     ],
   },
-  {
-    featured: false,
-    tag: "Flutter · Offline-First",
-    accent: "#F59E0B",
-    title: "Offline Inventory Logger",
-    description:
-      "Offline-first mobile inventory management system that stores and manages stock locally in SQLite while fetching suppliers from a remote REST API. Features full CRUD with swipe actions, strict form validation, robust network error handling, and a clean layered architecture powered by Riverpod.",
-    highlights: [
-      "SQLite offline-first local storage",
-      "REST supplier sync with Dio",
-      "Full CRUD with Slidable swipe actions",
-      "Layered Clean Architecture (UI → Provider → Repo → Service)",
-      "Form validation & network error handling",
-    ],
-    tech: [
-      "Flutter",
-      "Riverpod",
-      "Sqflite",
-      "Dio",
-      "Slidable",
-      "Clean Architecture",
-    ],
-    year: "2026",
-    status: "Completed",
-    repo: "https://github.com/556bhonemyathein/offline_inventory_logger",
-    icon: "/projects/offline_inventory_logger/icon.png",
-    images: [
-      "/projects/offline_inventory_logger/screenshot-1.png",
-      "/projects/offline_inventory_logger/screenshot-2.png",
-      "/projects/offline_inventory_logger/screenshot-3.png",
-      "/projects/offline_inventory_logger/screenshot-4.png",
-      "/projects/offline_inventory_logger/screenshot-5.png",
-    ],
-  },
 ];
 
 const EDUCATION = [
@@ -596,7 +543,6 @@ const EDUCATION = [
     school: "University of Computer Studies (Meiktila)",
     period: "Dec 2022 – April 2025",
     graduated: "Jan 2026",
-    focus: "Completed 2.5 years of study alongside online classes & freelance development",
     thesis: "Airline Ticket Reservation System (Flutter + Laravel)",
   },
 ];
@@ -1230,7 +1176,7 @@ function HeroSection() {
               >
                 Shipping live{" "}
                 <span style={{ color: "var(--accent-dim)" }}>
-                  Web &amp; Mobile
+                  Mobile &amp; Web
                 </span>{" "}
                 systems end to end.
               </motion.h1>
@@ -1480,9 +1426,9 @@ function ProfileCard() {
 
 function PublishedShowcase() {
   const published = PROJECTS.filter(
-    (p) => p.apkPure || p.live || p.status.toLowerCase().includes("live"),
+    (p) => p.apkPure || p.googlePlay || p.status.toLowerCase().includes("live"),
   );
-  const webCount = published.filter((p) => p.live || p.status.includes("Live Web")).length;
+  const webCount = published.filter((p) => p.status.includes("Live Web")).length;
 
   return (
     <div
@@ -1514,19 +1460,15 @@ function PublishedShowcase() {
           }}
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
-          APKPure · Web
+          Android · Web
         </span>
       </div>
 
       <div className="p-4 sm:p-5 space-y-2.5">
         {published.map((p) => {
-          const href = p.apkPure ?? p.live;
+          const href = p.apkPure ?? p.googlePlay;
           const shortTitle = p.title.replace(/\s*[—–-].*$/, "");
-          const subLabel = p.apkPure
-            ? p.releaseMeta ?? "APKPure · Android"
-            : p.live
-              ? p.live.replace(/^https?:\/\//, "")
-              : "Web (Vercel + Neon) · Android (APKPure)";
+          const subLabel = p.googlePlay ? p.publisher : p.releaseMeta ?? "APKPure · Android";
 
           return (
             <div
@@ -1536,7 +1478,7 @@ function PublishedShowcase() {
               <ProjectIcon project={p} size={46} />
 
               <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <p className="text-xs sm:text-sm font-semibold text-ink-strong truncate">
                     {shortTitle}
                   </p>
@@ -1548,7 +1490,7 @@ function PublishedShowcase() {
                       color: tintText(p.accent),
                     }}
                   >
-                    {p.apkPure ? "APKPure" : p.live ? "Live Web" : "Live"}
+                    {p.googlePlay ? "Google Play" : p.apkPure ? "APKPure" : "Live"}
                   </span>
                 </div>
                 <p className="text-[11px] font-mono text-ink-dim truncate mt-0.5">
@@ -1563,10 +1505,10 @@ function PublishedShowcase() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Open ${shortTitle}`}
+                  aria-label={`Open ${shortTitle} on ${p.googlePlay ? "Google Play" : "APKPure"}`}
                   className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-hair bg-surface text-[11px] font-mono text-ink-dim hover:text-ink-strong hover:border-hair-2 transition-colors shrink-0"
                 >
-                  {p.apkPure ? <Smartphone size={12} /> : <Globe size={12} />}
+                  {p.googlePlay ? <Play size={12} /> : <Smartphone size={12} />}
                   <span className="hidden xs:inline">
                     {p.apkPure ? "APK" : "Visit"}
                   </span>
@@ -1582,8 +1524,8 @@ function PublishedShowcase() {
         })}
       </div>
 
-      <div className="px-5 pb-4 pt-1 flex items-center justify-between text-[10px] font-mono text-ink-faint">
-        <span>{published.filter((p) => p.apkPure).length} APKPure releases · {webCount} web platform{webCount === 1 ? "" : "s"}</span>
+      <div className="px-5 pb-4 pt-1 flex flex-wrap gap-2 items-center justify-between text-[10px] font-mono text-ink-faint">
+        <span>{published.filter((p) => p.apkPure).length} APKPure · {published.filter((p) => p.googlePlay).length} Google Play · {webCount} web platform{webCount === 1 ? "" : "s"}</span>
         <span>{published.length} shipped</span>
       </div>
     </div>
@@ -1628,7 +1570,7 @@ function AboutSection() {
                 </p>
                 <p className="text-sm text-ink-mute leading-relaxed">
                   I build offline point-of-sale systems, enterprise Android apps, and social media tools at{" "}
-                  <span className="font-medium text-ink-soft">FutureHub Myanmar</span>{" "}
+                  <span className="font-medium text-ink-soft">Future Hub Myanmar</span>{" "}
                   and run{" "}
                   <span className="font-medium text-ink-soft">Blessing Dot Else</span>, a 24/7 digital top-up platform for web and Android.
                 </p>
@@ -1955,7 +1897,7 @@ function SkillCard({
  * "has he done offline storage?", "has he touched Firebase?".
  */
 const PROJECT_FILTERS: { label: string; tech: string[] }[] = [
-  { label: "Published & Live", tech: ["APKPure", "Firebase Hosting", "Web / PWA", "Vercel"] },
+  { label: "Published & Live", tech: ["Google Play", "APKPure", "Firebase Hosting", "Web / PWA", "Vercel"] },
   { label: "Full-Stack Web", tech: ["Next.js", "TypeScript", "Laravel", "PHP / MySQL", "PostgreSQL", "Prisma ORM", "Web / PWA"] },
   { label: "Mobile Apps", tech: ["Flutter", "Dart", "React Native"] },
   { label: "Offline-first", tech: ["Isar", "Sqflite", "Offline-First"] },
@@ -2278,18 +2220,18 @@ function CardActions({
           <Smartphone size={size} />
         </motion.a>
       )}
-      {project.live && (
+      {project.googlePlay && (
         <motion.a
           whileHover={{ scale: 1.15 }}
-          href={project.live}
+          href={project.googlePlay}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${project.title} Live Demo`}
+          aria-label={`${project.title} on Google Play`}
           onClick={(e) => e.stopPropagation()}
           className="text-indigo-400 hover:text-indigo-300 transition-colors"
-          title="Live Web Demo"
+          title="View on Google Play"
         >
-          <Globe size={size} />
+          <Play size={size} />
         </motion.a>
       )}
       <motion.a
@@ -2378,7 +2320,7 @@ function ProjectCardLarge({ project, onOpen }: CardProps) {
                     {"Live on APKPure"}
                   </span>
                 )}
-                {project.live && !project.apkPure && (
+                {project.googlePlay && (
                   <span
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-mono border"
                     style={{
@@ -2388,7 +2330,7 @@ function ProjectCardLarge({ project, onOpen }: CardProps) {
                     }}
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse" />
-                    {"Live Web App"}
+                    Google Play
                   </span>
                 )}
               </div>
@@ -2678,7 +2620,7 @@ function ProjectDetails({
                   {"Live on APKPure"}
                 </span>
               )}
-              {project.live && !project.apkPure && (
+              {project.googlePlay && (
                 <span
                   className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[9px] font-mono border"
                   style={{
@@ -2688,7 +2630,7 @@ function ProjectDetails({
                   }}
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse" />
-                  {"Live Web App"}
+                  Google Play
                 </span>
               )}
             </div>
@@ -2714,11 +2656,11 @@ function ProjectDetails({
                   </span>
                 </>
               )}
-              {project.live && (
+              {project.googlePlay && (
                 <>
                   <span className="w-1 h-1 rounded-full bg-current" />
                   <span className="text-violet-400 font-medium">
-                    {"Live on Firebase Hosting"}
+                    Published by {project.publisher}
                   </span>
                 </>
               )}
@@ -2817,10 +2759,10 @@ function ProjectDetails({
                   <ArrowUpRight size={11} />
                 </motion.a>
               )}
-              {project.live && (
+              {project.googlePlay && (
                 <motion.a
                   whileHover={{ y: -2 }}
-                  href={project.live}
+                  href={project.googlePlay}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-xs font-mono px-4 py-2 rounded-full border transition-colors font-semibold"
@@ -2830,7 +2772,7 @@ function ProjectDetails({
                     color: "#A78BFA",
                   }}
                 >
-                  <Globe size={13} /> {"Live Demo"}
+                  <Play size={13} /> Google Play
                   <ArrowUpRight size={11} />
                 </motion.a>
               )}
@@ -2955,11 +2897,6 @@ function CredentialsSection() {
                         </div>
                       ))}
                   </div>
-                  {e.focus && (
-                    <p className="mt-3 text-xs text-ink-dim leading-relaxed">
-                      {e.focus}
-                    </p>
-                  )}
                   {e.thesis && (
                     <div className="mt-5 pt-4 border-t border-hair">
                       <p className="text-[10px] font-mono text-ink-faint uppercase tracking-wider mb-1">
