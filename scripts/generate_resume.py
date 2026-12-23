@@ -38,9 +38,9 @@ HEADER_H = 152.0
 SPLIT_X = 224.0
 
 c = canvas.Canvas(OUTPUT_PDF, pagesize=A4)
-c.setTitle("Bhone Myat Hein - Full-Stack & Mobile Developer Resume")
+c.setTitle("Bhone Myat Hein - Senior Software Engineer Resume")
 c.setAuthor("Bhone Myat Hein")
-c.setSubject("Full-Stack & Mobile Developer Resume")
+c.setSubject("Senior Software Engineer Resume")
 
 # ── Backgrounds ───────────────────────────────────────────────────────────────
 c.setFillColor(SIDEBAR_BG)
@@ -84,7 +84,7 @@ c.drawString(228, PAGE_HEIGHT - 74, "Bhone Myat Hein")
 
 c.setFillColor(TEXT_SUB)
 c.setFont("Segoe", 14)
-c.drawString(229, PAGE_HEIGHT - 99, "Full-Stack & Mobile Developer")
+c.drawString(229, PAGE_HEIGHT - 99, "Senior Software Engineer")
 
 styles = getSampleStyleSheet()
 
@@ -203,11 +203,10 @@ profile_style = ParagraphStyle(
     alignment=TA_LEFT,
 )
 p_prof = Paragraph(
-    "Full-Stack and Cross-Platform Mobile Developer with a B.C.S.C. degree "
-    "and hands-on experience building and publishing live applications across "
-    "Web and Android using Flutter, React Native, Next.js, Laravel, and "
-    "PostgreSQL. Proven ability to deliver end-to-end systems from database "
-    "design to cloud deployment.",
+    "Senior software engineer with a B.C.Sc. degree specializing in web and "
+    "mobile development with Flutter, React Native, Next.js, Laravel, and "
+    "PostgreSQL. Founded Blessing Dot Else and published three Android "
+    "apps on APKPure, including Pocket Pilot and Quick Puz.",
     profile_style,
 )
 _, h_prof = p_prof.wrap(rw, 160)
@@ -236,14 +235,14 @@ experiences = [
         [
             "Built ZayMate POS (offline Flutter POS & inventory app with SQLite & Excel export).",
             "Developed and maintained KH PAS IDMS, MM PAS IDMS, Shining Star SR, and location-based Delivery Android APKs.",
-            "Engineered an Automated Social Media Admin Panel to schedule and auto-upload videos and images to Facebook and TikTok.",
+            "Architected a Full-Stack Social Media Automation Suite (Next.js frontend/backend, React Native app, PostgreSQL, AWS storage) to schedule and auto-upload videos & images to Facebook and TikTok.",
         ],
     ),
     (
         "FOUNDER & FULL-STACK DEVELOPER  |  OCT 2026 – PRESENT",
         "Blessing Dot Else (BDE Platform)",
         [
-            "Built 24/7 digital top-up platform on Web (Vercel + Neon) & Android (APKPure).",
+            'Built a 24/7 top-up platform for web and <link href="https://apkpure.com/p/com.blessingdotelse.app"><u>Android on APKPure</u></link>.',
             "Engineered automated payment slip verification and duplicate transaction locking.",
         ],
     ),

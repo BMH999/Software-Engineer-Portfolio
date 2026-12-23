@@ -57,9 +57,9 @@ const tintTextSoft = (c: string) =>
 
 const PROFILE = {
   name: "Bhone Myat Hein",
-  role: "Full-Stack & Mobile Developer",
+  role: "Senior Software Engineer",
   tagline:
-    "Full-Stack and Cross-Platform Mobile Developer with a B.C.S.C. degree and hands-on experience building and publishing live applications across Web and Android using Flutter, React Native, Next.js, Laravel, and PostgreSQL.",
+    "I founded Blessing Dot Else, a digital top-up platform for web and Android. I designed the database, automated payment checks, and published the Android app on APKPure.",
   location: "Mayangone, Yangon, Myanmar",
   email: "bhonemyathein999@gmail.com",
   viber: "+959775386728",
@@ -72,7 +72,7 @@ const ABOUT_PILLARS = [
   {
     eyebrow: "Product & Store",
     title: "Web & APKPure",
-    detail: "24/7 digital top-up (Blessing Dot Else), Pocket Pilot & Quick Puz live releases.",
+    detail: "I published Blessing Dot Else, Pocket Pilot, and Quick Puz on APKPure.",
     accent: A,
   },
   {
@@ -207,7 +207,7 @@ const EXPERIENCE = [
     type: "Full-time",
     accent: "#3B82F6",
     description:
-      "Building and maintaining offline-first mobile POS solutions, enterprise Android applications, location-based delivery apps, and automated social media publishing tools.",
+      "Building and maintaining offline-first mobile POS solutions, enterprise Android applications, location-based delivery apps, and full-stack Web & React Native social media automation platforms.",
     highlights: [
       {
         app: "ZayMate POS",
@@ -222,10 +222,10 @@ const EXPERIENCE = [
         tags: ["Flutter", "Android APK", "Location Services", "REST API"],
       },
       {
-        app: "Automated Social Media Admin Panel",
+        app: "Full-Stack Social Media Automation Suite",
         detail:
-          "Engineered an admin panel to schedule and auto-upload videos and images seamlessly to Facebook and TikTok.",
-        tags: ["Next.js", "TypeScript", "Facebook API", "TikTok API", "Automation"],
+          "Architected an end-to-end platform using Next.js (frontend, backend APIs), React Native mobile app, PostgreSQL, and AWS media storage to schedule and auto-upload videos and images to Facebook and TikTok.",
+        tags: ["Next.js", "React Native", "PostgreSQL", "AWS Storage", "Facebook API", "TikTok API"],
       },
     ],
   },
@@ -305,13 +305,13 @@ const PROJECTS: Project[] = [
     accent: "#1E74FF",
     title: "Blessing Dot Else — Digital Top-Up Platform",
     description:
-      "24/7 digital top-up platform (BDE Platform) built as Founder & Full-Stack Developer across Web (Vercel + Neon PostgreSQL) and Android (APKPure). Engineered automated payment slip verification and duplicate transaction locking for reliable, fraud-resistant order fulfillment.",
+      "I built Blessing Dot Else so customers can browse digital vouchers and gaming items on the web and Android. I automated payment slip checks and added transaction locks to prevent duplicate orders when requests arrive at the same time.",
     highlights: [
       "24/7 digital top-up platform on Web & Android",
       "Next.js + TypeScript + Prisma ORM + Neon PostgreSQL",
       "Automated payment slip verification pipeline",
       "Duplicate transaction locking & concurrency safety",
-      "Published Android APK on APKPure",
+      "APKPure release v1.0.0 · December 22, 2026",
       "End-to-end database design to Vercel deployment",
     ],
     tech: [
@@ -325,6 +325,9 @@ const PROJECTS: Project[] = [
     ],
     year: "2026",
     status: "Live Web & APKPure",
+    apkPure: "https://apkpure.com/p/com.blessingdotelse.app",
+    packageName: "com.blessingdotelse.app",
+    releaseMeta: "v1.0.0 · Android 7.0+ · 67.4 MB",
     icon: "/projects/blessing_dot/icon.svg",
   },
   {
@@ -492,25 +495,28 @@ const PROJECTS: Project[] = [
   },
   {
     featured: false,
-    tag: "Next.js · Automation · Admin Panel",
+    tag: "Next.js · React Native · PostgreSQL · AWS",
     accent: "#EC4899",
-    title: "Automated Social Media Admin Panel",
+    title: "Social Media Automation — Web, Backend & Mobile",
     description:
-      "Social media scheduling and publishing admin panel built at FutureHub Myanmar to schedule and automatically upload videos and images to Facebook and TikTok.",
+      "End-to-end full-stack and cross-platform social media automation suite built at FutureHub Myanmar. Combines a Next.js full-stack platform (frontend admin, backend APIs, PostgreSQL database, AWS media storage) with a companion React Native mobile app to schedule and auto-upload videos and images to Facebook and TikTok.",
     highlights: [
-      "Scheduled video & image auto-uploading",
-      "Facebook & TikTok API publishing integration",
-      "Content calendar & campaign queue management",
-      "Media asset validation & upload status tracking",
+      "Next.js full-stack web dashboard, backend APIs & scheduling engine",
+      "Companion React Native mobile app for cross-platform management",
+      "PostgreSQL persistence for queues, schedules & publish logs",
+      "AWS cloud storage pipeline for video & image media assets",
+      "Automated publishing to Facebook & TikTok APIs",
     ],
     tech: [
       "Next.js",
+      "React Native",
       "TypeScript",
-      "REST API",
+      "PostgreSQL",
+      "AWS Storage",
       "Facebook API",
       "TikTok API",
     ],
-    year: "2026",
+    year: "2025 – 2026",
     status: "Production",
   },
   {
@@ -1609,7 +1615,7 @@ function PublishedShowcase() {
       </div>
 
       <div className="px-5 pb-4 pt-1 flex items-center justify-between text-[10px] font-mono text-ink-faint">
-        <span>2 APKPure releases · 2 Live web platforms</span>
+        <span>{published.filter((p) => p.apkPure).length} APKPure releases · {published.filter((p) => p.live || p.status.includes("Live Web")).length} web platforms</span>
         <span>{published.length} shipped</span>
       </div>
     </div>
@@ -1650,14 +1656,13 @@ function AboutSection() {
                   </span>
                 </div>
                 <p className="text-sm sm:text-[15px] text-ink-soft leading-relaxed">
-                  I&apos;m a <span className="font-semibold text-ink-strong">Full-Stack &amp; Cross-Platform Mobile Developer</span> building and publishing production software across Web and Android using Flutter, React Native, Next.js, PHP Laravel, and PostgreSQL.
+                  I&apos;m a <span className="font-semibold text-ink-strong">{PROFILE.role}</span> specializing in full-stack web and mobile development. I work with Flutter, React Native, Next.js, Laravel, and PostgreSQL.
                 </p>
                 <p className="text-sm text-ink-mute leading-relaxed">
-                  Currently engineering offline POS, enterprise IDMS/SR, and social automation tools at{" "}
+                  I build offline point-of-sale systems, enterprise Android apps, and social media tools at{" "}
                   <span className="font-medium text-ink-soft">FutureHub Myanmar</span>{" "}
-                  while scaling{" "}
-                  <span className="font-medium text-ink-soft">Blessing Dot Else (BDE Platform)</span>{" "}
-                  — a 24/7 digital top-up platform on Vercel, Neon PostgreSQL, and APKPure.
+                  and run{" "}
+                  <span className="font-medium text-ink-soft">Blessing Dot Else</span>, a 24/7 digital top-up platform for web and Android.
                 </p>
               </div>
             </FadeUp>
@@ -3106,7 +3111,7 @@ function ContactSection() {
         <SectionLabel
           index={"06 — Contact"}
           title={"Get in touch"}
-          sub={"Open to Full-Stack & Mobile roles, collaborations, and interesting projects."}
+          sub={"Open to senior full-stack and mobile roles, collaborations, and interesting projects."}
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
