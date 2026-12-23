@@ -297,6 +297,8 @@ type Project = {
   publisher?: string;
   /** App icon under /public/projects/<slug>/ — falls back to an accent tile. */
   icon?: string;
+  /** Scale padded Android launcher artwork inside its white tile. */
+  launcherScale?: number;
   /** Screenshots under /public/projects/<slug>/ shown in the details gallery. */
   images?: string[];
 };
@@ -358,6 +360,8 @@ const PROJECTS: Project[] = [
     status: "Published on Google Play",
     googlePlay: "https://play.google.com/store/apps/details?id=com.futurehubmyanmar.zaymate",
     publisher: "Future Hub Myanmar",
+    icon: "/projects/zaymate/icon.png",
+    launcherScale: 1.85,
   },
   {
     featured: true,
@@ -475,32 +479,6 @@ const PROJECTS: Project[] = [
       "/projects/quick_puz/screenshot-4.png",
       "/projects/quick_puz/screenshot-5.png",
     ],
-  },
-  {
-    featured: false,
-    tag: "Next.js · React Native · PostgreSQL · AWS",
-    accent: "#EC4899",
-    title: "Social Media Automation — Web, Backend & Mobile",
-    description:
-      "End-to-end full-stack and cross-platform social media automation suite built at Future Hub Myanmar. Combines a Next.js full-stack platform (frontend admin, backend APIs, PostgreSQL database, AWS media storage) with a companion React Native mobile app to schedule and auto-upload videos and images to Facebook and TikTok.",
-    highlights: [
-      "Next.js full-stack web dashboard, backend APIs & scheduling engine",
-      "Companion React Native mobile app for cross-platform management",
-      "PostgreSQL persistence for queues, schedules & publish logs",
-      "AWS cloud storage pipeline for video & image media assets",
-      "Automated publishing to Facebook & TikTok APIs",
-    ],
-    tech: [
-      "Next.js",
-      "React Native",
-      "TypeScript",
-      "PostgreSQL",
-      "AWS Storage",
-      "Facebook API",
-      "TikTok API",
-    ],
-    year: "2025 – 2026",
-    status: "Production",
   },
   {
     featured: false,
@@ -2141,20 +2119,26 @@ function ProjectIcon({
     );
   }
   return (
-    <img
-      src={project.icon}
-      alt={`${project.title} app icon`}
-      width={size}
-      height={size}
-      onError={() => setFailed(true)}
-      className={`shrink-0 object-cover ${className}`}
+    <div
+      className={`shrink-0 overflow-hidden ${className}`}
       style={{
         width: size,
         height: size,
+        background: project.launcherScale ? "white" : undefined,
         borderRadius: radius,
         boxShadow: `0 8px 24px -8px ${project.accent}`,
       }}
-    />
+    >
+      <img
+        src={project.icon}
+        alt={`${project.title} app icon`}
+        width={size}
+        height={size}
+        onError={() => setFailed(true)}
+        className="w-full h-full object-cover"
+        style={{ scale: project.launcherScale }}
+      />
+    </div>
   );
 }
 
