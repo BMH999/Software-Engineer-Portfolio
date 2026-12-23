@@ -1412,18 +1412,16 @@ function ProfileCard() {
           }}
         >
           {/* photo */}
-          <div className="relative w-full aspect-[4/4.2] bg-surface-3 overflow-hidden">
+          <div
+            className="relative w-full aspect-[4/4.2] overflow-hidden"
+            style={{
+              maskImage: "linear-gradient(to bottom, black 55%, transparent calc(100% - 2px))",
+            }}
+          >
             <img
               src={PROFILE.photo}
               alt={PROFILE.name}
               className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(to top, var(--surface) 0%, transparent 45%)",
-              }}
             />
             {/* online dot */}
             <div
