@@ -178,6 +178,10 @@ const SKILLS: {
     },
   ];
 
+const zayMateUrl = "https://play.google.com/store/apps/details?id=com.futurehubmyanmar.zaymate";
+
+type PlayApp = { name: string; url?: string };
+
 const EXPERIENCE = [
   {
     company: "Blessing Dot Else (BDE Platform)",
@@ -209,7 +213,12 @@ const EXPERIENCE = [
     type: "Full-time",
     accent: "#3B82F6",
     description:
-      "Building and maintaining offline-first mobile POS solutions, enterprise Android applications, location-based delivery apps, and full-stack Web & React Native social media automation platforms.",
+      "I build mobile apps for retail, distribution, and delivery, along with web and mobile tools for scheduling social media posts.",
+    playApps: [
+      { name: "MM PAS DMS", url: "https://play.google.com/store/apps/details?id=com.futurehubmyanmar.mmpasidms" },
+      { name: "KH PAS iDMS GT" },
+      { name: "ZayMate", url: zayMateUrl },
+    ] as PlayApp[],
     highlights: [
       {
         app: "ZayMate POS",
@@ -218,9 +227,9 @@ const EXPERIENCE = [
         tags: ["Flutter", "Dart", "SQLite", "Excel Export", "Offline-First", "Google Play"],
       },
       {
-        app: "Enterprise & Delivery Android APKs",
+        app: "Distribution and delivery apps",
         detail:
-          "Developed and maintained KH PAS IDMS, MM PAS IDMS, Shining Star SR, and location-based Delivery Android APKs.",
+          "I developed and maintained MM PAS DMS, KH PAS iDMS GT, Shining Star SR, and location-based Android delivery apps.",
         tags: ["Flutter", "Android APK", "Location Services", "REST API"],
       },
       {
@@ -256,17 +265,25 @@ const EXPERIENCE = [
   },
   {
     company: "Efficient Soft",
+    publisher: "EfficientSoft",
     role: "Junior Developer",
     period: "Jul 2022 – Nov 2022",
     type: "Full-time",
     accent: "#10B981",
     description:
-      "Started my software engineering career delivering production mobile apps across food delivery and healthcare domains — resolving live nationwide issues and building dual-role applications.",
+      "I started my mobile development career working on food delivery and healthcare apps. I also contributed to ES HR and Agri Burma.",
+    playApps: [
+      { name: "ES HR", url: "https://play.google.com/store/apps/details?id=com.esoftmm.hr" },
+      { name: "Quick Food Myanmar", url: "https://play.google.com/store/apps/details?id=com.delivery.quickfood" },
+      { name: "Quick Food Rider", url: "https://play.google.com/store/apps/details?id=com.quickfood.biker" },
+      { name: "Agri Burma", url: "https://play.google.com/store/apps/details?id=com.esoftmm.agriburma" },
+      { name: "Quick Food Merchant", url: "https://play.google.com/store/apps/details?id=com.quickfood.merchantmm" },
+    ] as PlayApp[],
     highlights: [
       {
-        app: "Quick Food (Customer & Rider Apps)",
+        app: "Quick Food delivery platform",
         detail:
-          "Maintained and resolved production issues for Quick Food, a live nationwide food delivery platform in Myanmar across both Customer and Rider apps.",
+          "I fixed production issues in Quick Food Myanmar and Quick Food Rider and contributed to Quick Food Merchant.",
         tags: ["Flutter", "Production Support", "Location & Maps", "REST API"],
       },
       {
@@ -358,7 +375,7 @@ const PROJECTS: Project[] = [
     ],
     year: "2026",
     status: "Published on Google Play",
-    googlePlay: "https://play.google.com/store/apps/details?id=com.futurehubmyanmar.zaymate",
+    googlePlay: zayMateUrl,
     publisher: "Future Hub Myanmar",
     icon: "/projects/zaymate/icon.png",
     launcherScale: 1.85,
@@ -1663,6 +1680,27 @@ function ExperienceSection() {
                 {/* body */}
                 <div className="px-6 py-5">
                   <p className="text-xs text-ink-dim leading-relaxed mb-5">{exp.description}</p>
+
+                  {exp.playApps && (
+                    <div className="mb-5">
+                      <p className="text-xs font-semibold text-ink-soft mb-2">
+                        Apps I worked on · Published on Google Play by {exp.publisher ?? exp.company}
+                      </p>
+                      <ul className="flex flex-wrap gap-2">
+                        {exp.playApps.map(({ name, url }) => (
+                          <li key={name} className="rounded-lg border border-hair bg-surface-2 text-xs text-ink-soft">
+                            {url ? (
+                              <a href={url} target="_blank" rel="noopener noreferrer"
+                                aria-label={`${name} on Google Play`}
+                                className="flex items-center gap-2 px-3 py-2.5 hover:underline">
+                                {name}<ArrowUpRight size={13} aria-hidden="true" />
+                              </a>
+                            ) : <span className="block px-3 py-2.5">{name}</span>}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {exp.highlights.map((h, hi) => (
